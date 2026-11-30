@@ -20,3 +20,10 @@ __pycache__/
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 **/.pbi/editorSettings.json
+
+# Local AI / tool junk (never commit)
+Claude outputs/
+.claude/settings.local.json
+.playwright-mcp/
+desktop.ini
+~$*
