@@ -7,7 +7,7 @@ SELECT
 	plan_revenue_mn,
 	actual_revenue_mn
 FROM north.fact_performance
-WHERE actual_revenue_mn IS NULL;
+WHERE actual_revenue_mn IS NULL; -- đây là điều kiện để lọc ra những dòng có actual_revenue_mn bị NULL
 -- Câu 2: một dòng kết quả gồm tong_so_dong | so_dong_co_doanh_thu | so_dong_thieu. Đáp số: 505 | 503 | 2.
 SELECT
 	COUNT (*) AS tong_so_dong,

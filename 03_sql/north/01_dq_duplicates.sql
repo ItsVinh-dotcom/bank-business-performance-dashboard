@@ -14,7 +14,9 @@ GROUP BY
 	segment_id,
 	product_id
 HAVING COUNT(*) > 1
-ORDER BY solan DESC
+ORDER BY solan DESC;
+-- 
+
 -- Câu 2: Dữ liệu có thực sự trùng nhau ở toàn bộ các giá trị, hay là chỉ trùng ở các dữ liệu khóa?
 SELECT
 	month, branch_id, segment_id, product_id, plan_balance_bn, actual_balance_bn, plan_revenue_mn, actual_revenue_mn, plan_new_customers, actual_new_customers,

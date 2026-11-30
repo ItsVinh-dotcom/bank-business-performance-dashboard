@@ -118,3 +118,51 @@ CREATE TABLE north.fact_performance (
 -- TODO: một câu SELECT trả về 7 dòng: ten_bang, so_dong
 --       Gợi ý: SELECT 'dim_segment' AS ten_bang, COUNT(*) AS so_dong FROM north.dim_segment
 --              UNION ALL ... (6 bảng còn lại)
+SELECT 
+	'dim_segment' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.dim_segment
+
+UNION ALL
+
+SELECT 
+	'dim_product' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.dim_product
+
+UNION ALL
+
+SELECT 
+	'dim_month' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.dim_month
+
+UNION ALL
+
+SELECT 
+	'dim_branch' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.dim_branch
+
+UNION ALL
+
+SELECT 
+	'fact_performance' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.fact_performance
+
+UNION ALL
+
+SELECT 
+	'fact_incentive' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.fact_incentive
+
+UNION ALL
+
+SELECT 
+	'fact_policy_check' AS ten_bang,
+	COUNT(*) AS so_dong
+FROM north.fact_policy_check
+
+
