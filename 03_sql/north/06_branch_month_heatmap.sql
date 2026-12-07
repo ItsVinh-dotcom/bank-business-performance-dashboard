@@ -4,3 +4,50 @@
 -- Đầu ra: `month, branch_name, plan_balance_bn, actual_balance_bn, bal_ach, trang_thai` (`'Đạt'`, `'Cảnh báo'`, `'Đỏ'`). 72 dòng.
 -- 6b. Tách theo nhóm sản phẩm: thêm `product_group` vào grain.
 
+/*
+Kết luận 1: Không có ô nào bị đỏ
+Kết luận 2: Không có ô nào đạt mức "Đỏ" tức dưới 95%, nhưng chi nhánh Hải Phòng đạt mức cảnh báo liên tục trong 7 tháng, bao gồm T12-25 và 6 tháng đầu năm 2026
+*/
+WITH general_table AS(
+SELECT
+	month,
+	branch_name,
+	SUM(plan_balance_bn) AS plan_balance_bn,
+	SUM(actual_balance_bn) AS actual_balance_bn,
+	SUM(actual_balance_bn) / SUM(plan_balance_bn) *100 AS bal_ach 
+FROM north.v_perf_clean
+GROUP BY month, branch_name
+)
+,
+heatmap AS (
+SELECT
+	month,
+	branch_name,
+	plan_balance_bn,
+	actual_balance_bn,
+	ROUND(bal_ach, 1) AS bal_ach,
+	CASE
+		WHEN bal_ach >= 100 THEN 'Đạt'
+		WHEN bal_ach >= 95 THEN 'Cảnh báo'
+		ELSE 'Đỏ'
+	END AS trang_thai
+FROM general_table
+)
+SELECT * FROM heatmap
+ORDER BY month, branch_name;
+
+
+/*
+--check 1--
+SELECT trang_thai, COUNT(*) AS soluong
+FROM heatmap 
+GROUP BY trang_thai -- kết quả: 43 đạt, 29 cảnh báo
+--check 2--
+SELECT 
+	branch_name,
+	month,
+	bal_ach
+FROM heatmap
+ORDER BY bal_ach DESC -- kết quả: CN Bắc Ninh 2025-12 . bal_ach = 104.5%
+LIMIT 1;
+*/
