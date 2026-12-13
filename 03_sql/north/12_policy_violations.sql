@@ -53,36 +53,7 @@ Kết luận:
   đề xuất thêm điều kiện tuân thủ vào công thức KPI.
 
 Câu hỏi bảo vệ:
-1. Bảng này giống quy trình rà soát tiêu chí dự án trong thực tế ở điểm nào?
-- Cùng một quy trình 4 bước: lấy tiêu chí có sẵn → quét toàn bộ đối tượng mỗi kỳ → gắn cờ khi vi phạm → gắn hành động và gửi người chịu trách nhiệm.
-  + Ở FPT IS: rà soát khoảng 10 dự án/tuần theo 5 tiêu chí có sẵn của chương trình:
-    1) vượt kế hoạch chi phí; 2) không có hợp đồng nhưng phát sinh nguồn lực; 3) không có doanh số nhưng dùng trên 5 MM/tháng;
-    4) doanh số trong năm thấp hơn chi phí; 5) dự án bảo hành, bảo trì đã hết hạn hợp đồng.
-    Mình tự theo dõi thêm trigger dự kiến trễ golive so với kế hoạch.
-  + Ở đây: 2 tiêu chí là tỷ lệ không TSBĐ > hạn mức 30% (K15) và tỷ lệ hoa hồng > trần 3,5% (K17), quét theo tháng × chi nhánh.
-- Tương ứng từng phần:
-  | Bảng rà soát dự án (FPT IS)          | Bài 12 (ngân hàng)                         |
-  | Dự án × tuần                         | Chi nhánh × tháng                          |
-  | 5 tiêu chí trigger                   | 2 tiêu chí K15, K17                         |
-  | Tiêu chí vi phạm                     | Cột vi_pham (Không TSBĐ / Hoa hồng / Cả hai) |
-  | Allocate lại nhân sự để man-month    | Cột hanh_dong: giữ incentive, yêu cầu       |
-  | không vượt plan nguồn lực            | đưa tỷ lệ về dưới hạn mức                   |
-  | Gửi Giám đốc trung tâm               | Gửi Giám đốc chi nhánh / Quản lý rủi ro    |
-- Cùng nguyên tắc:
-  + Tiêu chí do chương trình hoặc chính sách đặt ra. Người rà soát không tự đặt ngưỡng, chỉ áp dụng đúng và nêu chỗ chưa rõ.
-  + Danh sách chỉ hiện dòng vi phạm, nhưng phải chứng minh đã quét đủ (ở đây 72 dòng = 4 chi nhánh × 18 tháng).
-  + Danh sách vi phạm phải đi kèm hành động. Một danh sách không có hành động thì không ai xử lý.
-- Điểm khác, cũng là phần đi thêm trong project: ở FPT IS, mình rà soát vi phạm và xử lý từng dự án.
-  Ở đây mình nối vi phạm với KPI và incentive. Kết quả cho thấy BN vi phạm đúng vào 2 tháng nhận thưởng cao nhất,
-  tức là lỗi nằm ở cách thiết kế cơ chế thưởng, không chỉ ở một chi nhánh (Bài 13).
-- Câu trả lời mẫu (khoảng 30 giây):
-  "Ở FPT IS, mỗi tuần tôi rà soát khoảng 10 dự án theo 5 tiêu chí có sẵn, như vượt kế hoạch chi phí, hoặc không có doanh số
-  nhưng dùng trên 5 man-month một tháng. Với mỗi dự án bị đánh dấu, tôi allocate lại nhân sự để không vượt plan nguồn lực,
-  rồi gửi danh sách cho Giám đốc trung tâm. Bài 12 là cùng quy trình đó áp vào rủi ro tín dụng: so tỷ lệ cho vay không TSBĐ
-  với hạn mức, gắn cờ, đề xuất hành động. Tôi làm thêm một bước là nối với KPI. Từ đó thấy chi nhánh vi phạm lại nhận thưởng cao nhất,
-  nên đề xuất thêm điều kiện tuân thủ vào công thức KPI."
-
-2. Vì sao dùng > mà không dùng >=? Ai quyết định điều này?
+1. Vì sao dùng > mà không dùng >=? Ai quyết định điều này?
 - Hạn mức 30% thường được viết là "không vượt quá 30%". Nghĩa là đúng 30% vẫn tuân thủ, chỉ trên 30% mới vi phạm. Vì vậy dùng >.
   Nếu văn bản viết "phải dưới 30%" thì đúng 30% đã là vi phạm, khi đó phải dùng >=.
 - Người quyết định là đơn vị sở hữu chính sách (Quản lý rủi ro / Pháp chế – Tuân thủ), theo đúng câu chữ trong quy định nội bộ.

@@ -333,7 +333,6 @@ Kết luận bạn phải tự nói được: 2025 bám kế hoạch. Từ 2026 
 **Gợi ý:** JOIN fact_policy_check với fact_incentive theo `(month, branch_id)`. CASE WHEN gán nhãn vi phạm. Cột `hanh_dong` là chữ do bạn tự đặt, ví dụ "Giữ incentive chờ rà soát hồ sơ vay tiêu dùng".
 
 **Câu hỏi bảo vệ:**
-- Bảng này giống bảng rà soát trigger BCP bạn làm ở FPT IS ở điểm nào? (Đây là câu nối kinh nghiệm thật với project, chuẩn bị sẵn 2 câu trả lời.)
 - Vì sao dùng `>` mà không dùng `>=`? Ai quyết định điều này?
 
 ---
