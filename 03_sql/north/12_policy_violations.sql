@@ -53,8 +53,7 @@ Kết luận:
   đề xuất thêm điều kiện tuân thủ vào công thức KPI.
 
 Câu hỏi bảo vệ:
-1. Bảng này giống bảng rà soát trigger BCP ở FPT IS ở điểm nào?
-   (Khi phỏng vấn, nói "các tiêu chí rà soát dự án", không nói tên chương trình BCP.)
+1. Bảng này giống quy trình rà soát tiêu chí dự án trong thực tế ở điểm nào?
 - Cùng một quy trình 4 bước: lấy tiêu chí có sẵn → quét toàn bộ đối tượng mỗi kỳ → gắn cờ khi vi phạm → gắn hành động và gửi người chịu trách nhiệm.
   + Ở FPT IS: rà soát khoảng 10 dự án/tuần theo 5 tiêu chí có sẵn của chương trình:
     1) vượt kế hoạch chi phí; 2) không có hợp đồng nhưng phát sinh nguồn lực; 3) không có doanh số nhưng dùng trên 5 MM/tháng;

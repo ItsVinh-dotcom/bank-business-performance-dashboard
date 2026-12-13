@@ -6,7 +6,7 @@ Semantic model: `BankKPINorth` (thư mục `05_dashboard\powerbi\BankKPINorth.Se
 
 Mở `DashboardMienBac.pbip` trong Power BI Desktop. Báo cáo dùng model TMDL `BankKPINorth` và 7 CSV trong `02_data/north_provinces`. Mô hình có 8 quan hệ dạng sao, lọc một chiều từ dimension sang fact.
 
-Layout dùng chung gồm rail trái cho thương hiệu mô phỏng và bộ lọc Năm / Tỉnh-thành / Chi nhánh, tiêu đề trang, thẻ KPI và vùng biểu đồ/bảng. Theme `MSB Executive` dùng đỏ làm màu nhấn, phối xanh đậm và màu cảnh báo; đây là portfolio mô phỏng, không phải báo cáo chính thức của MSB.
+Layout dùng chung gồm rail trái cho thương hiệu mô phỏng và bộ lọc Năm / Tỉnh-thành / Chi nhánh, tiêu đề trang, thẻ KPI và vùng biểu đồ/bảng. Theme `Executive Red` dùng đỏ làm màu nhấn, phối xanh đậm và màu cảnh báo; đây là portfolio mô phỏng, không phải báo cáo chính thức của ngân hàng nào.
 
 ## Quy chuẩn trình bày
 

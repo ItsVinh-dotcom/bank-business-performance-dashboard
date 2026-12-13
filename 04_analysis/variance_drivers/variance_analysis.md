@@ -30,6 +30,6 @@ Ba dòng thiếu doanh thu thực tế ảnh hưởng trực tiếp đến kết
 
 Thư mục `04_analysis/forecast/` có dự báo dư nợ từng chi nhánh-phân khúc cho tháng 7 đến tháng 12/2026, dùng hồi quy tuyến tính trên 6 tháng gần nhất. Đây chỉ là dự báo xu hướng, không phải dự báo theo kế hoạch, vì dữ liệu không có kế hoạch cho nửa cuối 2026. Không nên trình bày con số này như một cam kết và không nên so sánh với kế hoạch chưa tồn tại.
 
-## Điểm có thể nói khi phỏng vấn
+## Điểm chính cần nhấn mạnh
 
 Ở cấp tổng công ty, số liệu có vẻ ổn. Khi chia nhỏ theo chi nhánh và phân khúc, có một cặp cần can thiệp rõ ràng (Huế SME). Có một chi nhánh đạt KPI nhưng vi phạm chính sách (Cần Thơ), cho thấy thiết kế KPI cần thêm điều kiện tuân thủ. Và có dữ liệu thiếu hoặc trùng có thể làm sai lệch báo cáo nếu không được kiểm tra trước.

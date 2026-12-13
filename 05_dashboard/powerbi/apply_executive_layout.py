@@ -310,7 +310,7 @@ def add_shared_chrome(
             [
                 paragraph("Dữ liệu mô phỏng", 8.5, GREY, bold=True),
                 paragraph("Đơn vị: tỷ đồng, triệu đồng", 8.0, GREY),
-                paragraph("Không phải số liệu MSB", 8.0, GREY),
+                paragraph("Không phải số liệu thật", 8.0, GREY),
             ],
         ),
         "page_header": textbox_visual(

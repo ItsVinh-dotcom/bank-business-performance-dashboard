@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "MSB_Executive.json",
+      "name": "Executive_Red.json",
       "reportVersionAtImport": {
         "visual": "1.8.91",
         "report": "2.0.91",
@@ -52,8 +52,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "MSB_Executive.json",
-          "path": "MSB_Executive.json",
+          "name": "Executive_Red.json",
+          "path": "Executive_Red.json",
           "type": "CustomTheme"
         }
       ]

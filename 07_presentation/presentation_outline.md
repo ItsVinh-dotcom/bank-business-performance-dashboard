@@ -1,4 +1,4 @@
-# Dàn ý trình bày (khoảng 10 phút, dùng cho phỏng vấn)
+# Dàn ý trình bày (khoảng 10 phút)
 
 Dàn ý này viết theo thứ tự nghiệp vụ, không theo thứ tự kỹ thuật. Mục tiêu là cho người nghe thấy cách bạn nghĩ về bài toán quản trị hiệu suất, rồi mới thấy công cụ bạn dùng.
 

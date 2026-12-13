@@ -27,7 +27,7 @@ Quy ước chung: tiền tính theo tỷ VND (bn) cho dư nợ/huy động và t
 | K12 | Quỹ incentive chi nhánh | `MAX(KPI - 90, 0) × 1,5` (triệu VND) | fact_incentive | Công thức giả định để minh họa cơ chế |
 | K13 | Tỷ lệ đạt KPI | Số tháng có KPI ≥ 100 / tổng số tháng | tính toán | Dùng cho xếp hạng quý |
 
-Lưu ý khi trình bày: K11 và K12 là cơ chế minh họa, không phải cơ chế của bất kỳ tổ chức nào. Khi phỏng vấn, nên nói rõ đây là đề xuất thiết kế và có thể điều chỉnh theo khẩu vị rủi ro và chiến lược kinh doanh.
+Lưu ý khi trình bày: K11 và K12 là cơ chế minh họa, không phải cơ chế của bất kỳ tổ chức nào. Khi trình bày, nên nói rõ đây là đề xuất thiết kế và có thể điều chỉnh theo khẩu vị rủi ro và chiến lược kinh doanh.
 
 ## 3. Nhóm chỉ tiêu tuân thủ chính sách tài chính kinh doanh
 
