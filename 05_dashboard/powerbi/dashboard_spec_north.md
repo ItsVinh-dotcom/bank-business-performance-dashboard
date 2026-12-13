@@ -78,9 +78,9 @@ Biểu đồ phân tán (Scatter): mỗi chi nhánh là một điểm. Trục x 
 
 Hàng thẻ: Số dòng thiếu doanh thu, Số dòng trùng khóa. Kỳ vọng: 2 và 1.
 
-Bảng chi tiết (Table): lấy từ fact_performance, bộ lọc `actual_revenue_mn` là trống (blank) để liệt kê dòng thiếu. Thêm month, branch_id, segment_id, product_id.
+Bảng "Các dòng dữ liệu cần kiểm tra" (Table): month, branch_id, segment_id, product_id cùng hai measure `Vấn đề dữ liệu` (nhãn "Thiếu doanh thu" / "Trùng khóa") và `Doanh thu dòng lỗi`. Hai measure trả về trống với dòng hợp lệ, nên bảng chỉ hiện dòng lỗi (kỳ vọng 3 dòng: 2 thiếu, 1 trùng). Tắt dòng tổng.
 
-Ghi chú cuối trang: số dòng bị loại khỏi các tỷ lệ (dòng thiếu doanh thu) và số dòng trùng vẫn được tính (dòng trùng). Đây là quy tắc đã ghi trong `08_documentation`.
+Thẻ "Quy tắc kiểm tra" cuối trang: định nghĩa DQ01, DQ02 và cách xử lý dòng thiếu, dòng trùng. Đây là quy tắc đã ghi trong `08_documentation`.
 
 ## Kiểm tra trước khi trình bày
 

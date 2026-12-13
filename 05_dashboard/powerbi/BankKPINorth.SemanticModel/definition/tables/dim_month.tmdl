@@ -24,6 +24,13 @@ table dim_month
 		lineageTag: c005dee3-e580-42c1-bfaf-b26f59f3bb69
 		summarizeBy: none
 		sourceColumn: quarter
+		sortByColumn: quarter_sort
+
+	column quarter_sort = dim_month[year] * 10 + ROUNDUP(dim_month[month_num] / 3, 0)
+		dataType: int64
+		isHidden
+		lineageTag: 6f1d2c3a-8b4e-4f5a-9c7d-2e1f0a3b4c5d
+		summarizeBy: none
 
 	partition dim_month = m
 		mode: import

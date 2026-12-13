@@ -134,8 +134,8 @@ def textbox_visual(
             "objects": {
                 "general": [{"properties": {"paragraphs": paragraphs}}]
             },
+            "visualContainerObjects": container_objects,
         },
-        "visualContainerObjects": container_objects,
     }
 
 
@@ -184,7 +184,7 @@ def update_existing_visual(
                 if query_ref in display_names:
                     projection["displayName"] = display_names[query_ref]
 
-    container_objects = visual.setdefault("visualContainerObjects", {})
+    container_objects = visual.setdefault("visual", {}).setdefault("visualContainerObjects", {})
     if card:
         container_objects.update(container_frame())
         visual_objects = visual.setdefault("visual", {}).setdefault("objects", {})
@@ -201,10 +201,14 @@ def update_existing_visual(
             fontFace="Segoe UI",
         )
     elif title:
-        container_objects.update(container_frame())
-        container_objects.pop("title", None)
-        visual_objects = visual.setdefault("visual", {}).setdefault("objects", {})
-        visual_objects["title"] = properties(show=False)
+        # One title per visual: use the visual's own title, no separate heading textbox.
+        container_objects.update(container_frame(title))
+        container_objects["padding"] = properties(top=8.0, bottom=8.0, left=10.0, right=10.0)
+        visual_objects = visual["visual"].setdefault("objects", {})
+        visual_objects.pop("title", None)
+        if visual["visual"].get("visualType") not in ("tableEx", "pivotTable"):
+            visual_objects["categoryAxis"] = properties(showAxisTitle=False)
+            visual_objects["valueAxis"] = properties(showAxisTitle=False)
 
     save_visual(page_key, visual_key, visual, apply)
 
@@ -236,7 +240,7 @@ def slicer_visual(
             "x": 12,
             "y": y,
             "z": 30,
-            "height": 52,
+            "height": 68,
             "width": 166,
             "tabOrder": 30,
         },
@@ -258,8 +262,8 @@ def slicer_visual(
                 "filterChanges": True,
             },
             "drillFilterOtherVisuals": True,
+            "visualContainerObjects": container_frame(),
         },
-        "visualContainerObjects": container_frame(),
     }
 
 
@@ -293,14 +297,6 @@ def add_shared_chrome(
             ],
             background=RED,
         ),
-        "filter_heading": textbox_visual(
-            "filter_heading",
-            12,
-            94,
-            166,
-            18,
-            [paragraph("BỘ LỌC", 8.5, GREY, bold=True)],
-        ),
         "footer": textbox_visual(
             "footer",
             12,
@@ -325,15 +321,23 @@ def add_shared_chrome(
             ],
         ),
     }
+    visual_specs["brand"]["visual"]["visualContainerObjects"]["padding"] = properties(
+        top=16.0, bottom=8.0, left=14.0, right=8.0
+    )
+    # White rounded cards for the sidebar, page header and footer note.
+    for key in ("sidebar_bg", "page_header", "footer"):
+        frame = visual_specs[key]["visual"]["visualContainerObjects"]
+        frame.update(container_frame())
+        frame["padding"] = properties(top=8.0, bottom=8.0, left=10.0, right=10.0)
     for visual_key, visual in visual_specs.items():
         write_json(visuals_root / visual_key / "visual.json", visual, apply)
 
 
 def update_slicers(page_key: str, apply: bool) -> None:
     specifications = [
-        ("s1", "dim_month", "year", "Năm", "shared_year", 120),
+        ("s1", "dim_month", "year", "Năm", "shared_year", 100),
         ("s2", "dim_branch", "province", "Tỉnh/thành", "shared_province", 180),
-        ("s3", "dim_branch", "branch_name", "Chi nhánh", "shared_branch", 240),
+        ("s3", "dim_branch", "branch_name", "Chi nhánh", "shared_branch", 260),
     ]
     for spec in specifications:
         name, table, field, label, group, y = spec
@@ -374,47 +378,47 @@ def layout_pages(apply: bool) -> None:
             "c3": (640, 72, 200, 84),
             "c4": (852, 72, 200, 84),
             "c5": (1064, 72, 200, 84),
-            "l1": (216, 188, 510, 216),
-            "l3": (736, 188, 528, 216),
-            "t1": (216, 444, 1048, 256),
+            "l1": (216, 168, 510, 262),
+            "l3": (736, 168, 528, 262),
+            "t1": (216, 442, 1048, 258),
         },
         "p2": {
-            "b1": (216, 96, 510, 248),
-            "m1": (736, 96, 528, 248),
-            "t2": (216, 380, 640, 320),
-            "b3": (868, 380, 396, 320),
+            "b1": (216, 78, 510, 300),
+            "m1": (736, 78, 528, 300),
+            "t2": (216, 390, 720, 310),
+            "b3": (948, 390, 316, 310),
         },
         "p3": {
-            "l2": (216, 96, 450, 248),
-            "m2": (676, 96, 588, 248),
-            "b2": (216, 380, 510, 320),
-            "sc1": (736, 380, 528, 320),
+            "l2": (216, 78, 450, 300),
+            "m2": (676, 78, 588, 300),
+            "b2": (216, 390, 510, 310),
+            "sc1": (736, 390, 528, 310),
         },
         "p4": {
             "q1": (216, 76, 220, 84),
             "q2": (450, 76, 220, 84),
-            "t4": (216, 198, 1048, 502),
+            "t4": (216, 172, 1048, 190),
         },
     }
     titles = {
         "p1": {
-            "l1": "Dư nợ theo tháng",
-            "l3": "Doanh thu theo tháng",
-            "t1": "Hiệu quả theo chi nhánh",
+            "l1": "Dư nợ kế hoạch và thực tế (tỷ đồng)",
+            "l3": "Doanh thu kế hoạch và thực tế (triệu đồng)",
+            "t1": "Kết quả theo chi nhánh",
         },
         "p2": {
-            "b1": "Doanh thu theo chi nhánh",
-            "m1": "Chênh lệch doanh thu theo phân khúc",
+            "b1": "Doanh thu kế hoạch và thực tế theo chi nhánh",
+            "m1": "Chênh lệch doanh thu theo chi nhánh và phân khúc",
             "t2": "Chi tiết theo phân khúc và sản phẩm",
-            "b3": "Khoảng cách doanh thu theo phân khúc",
+            "b3": "Chênh lệch doanh thu theo phân khúc",
         },
         "p3": {
-            "l2": "Tỷ lệ dư nợ không tài sản bảo đảm",
+            "l2": "Tỷ lệ dư nợ không TSBĐ theo tháng (hạn mức 30%)",
             "m2": "Số tháng vượt hạn mức theo quý",
-            "b2": "Quỹ thưởng và điều kiện tuân thủ",
+            "b2": "Quỹ thưởng đề xuất và quỹ đủ điều kiện",
             "sc1": "Hoàn thành doanh thu theo chi nhánh",
         },
-        "p4": {"t4": "Chi tiết kiểm tra dữ liệu"},
+        "p4": {"t4": "Các dòng dữ liệu cần kiểm tra"},
     }
     card_labels = {
         "c1": "Dư nợ cuối kỳ",
@@ -433,44 +437,6 @@ def layout_pages(apply: bool) -> None:
                 title=titles.get(page_key, {}).get(visual_key),
                 card=visual_key.startswith("c") or visual_key.startswith("q"),
                 apply=apply,
-            )
-
-    section_headers = {
-        "p1": [
-            ("l1", 216, 164, 510, "Dư nợ kế hoạch và thực tế"),
-            ("l3", 736, 164, 528, "Doanh thu kế hoạch và thực tế"),
-            ("t1", 216, 420, 1048, "Kết quả theo chi nhánh"),
-        ],
-        "p2": [
-            ("b1", 216, 70, 510, "Doanh thu theo chi nhánh"),
-            ("m1", 736, 70, 528, "Chênh lệch theo phân khúc"),
-            ("t2", 216, 354, 640, "Chi tiết theo sản phẩm"),
-            ("b3", 868, 354, 396, "Khoảng cách theo phân khúc"),
-        ],
-        "p3": [
-            ("l2", 216, 70, 450, "Dư nợ không tài sản bảo đảm"),
-            ("m2", 676, 70, 588, "Tháng vượt hạn mức theo quý"),
-            ("b2", 216, 354, 510, "Quỹ thưởng đủ điều kiện"),
-            ("sc1", 736, 354, 528, "Hoàn thành doanh thu theo chi nhánh"),
-        ],
-        "p4": [("t4", 216, 172, 1048, "Chi tiết kiểm tra dữ liệu")],
-    }
-    for page_key, headings in section_headers.items():
-        for visual_key, x, y, width, heading in headings:
-            name = f"heading_{visual_key}"
-            heading_visual = textbox_visual(
-                name,
-                x,
-                y,
-                width,
-                22,
-                [paragraph(heading, 10.0, RED, bold=True)],
-                z=10,
-            )
-            write_json(
-                PAGES_ROOT / page_key / "visuals" / name / "visual.json",
-                heading_visual,
-                apply,
             )
 
     scatter_path = PAGES_ROOT / "p3" / "visuals" / "sc1" / "visual.json"
@@ -503,7 +469,10 @@ def layout_pages(apply: bool) -> None:
         "Category": {"projections": [branch_projection]},
         "Y": {"projections": [revenue_attainment]},
     }
-    scatter["visual"]["objects"] = {"title": properties(show=False)}
+    scatter["visual"]["objects"] = {
+        "categoryAxis": properties(showAxisTitle=False),
+        "valueAxis": properties(showAxisTitle=False),
+    }
     save_visual("p3", "sc1", scatter, apply)
 
     update_existing_visual(
