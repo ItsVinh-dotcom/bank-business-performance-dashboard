@@ -1,5 +1,5 @@
 -- Bài 13. KPI có thưởng cho vi phạm không? — `13_kpi_vs_violation.sql`
--- Schema: north | PostgreSQL 17 | Spec: 08_documentation/LO_TRINH_SQL_BANK_KPI.md
+-- Schema: north | PostgreSQL 17 | Spec: archive/sql_walkthrough.md
 -- Đề: Ở chi nhánh BN, so sánh các tháng vi phạm với các tháng không vi phạm. Sau đó mô phỏng: nếu tháng vi phạm bị cắt incentive về 0 thì tổng quỹ và thứ hạng thay đổi thế nào?
 -- Đầu ra 13a: `co_vi_pham, so_thang, kpi_tb, incentive_tb, rev_ach_tb`. 2 dòng.
 -- Đầu ra 13b: `branch_name, quy_hien_tai, quy_sau_dieu_kien, hang_truoc, hang_sau`. 4 dòng.

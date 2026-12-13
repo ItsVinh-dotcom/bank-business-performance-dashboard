@@ -121,7 +121,8 @@ bank-business-performance-dashboard/
 │   └── exports/screenshots/  # Dashboard images
 ├── 06_recommendations/       # Actions for managers
 ├── 07_presentation/          # Presentation outline
-└── 08_documentation/         # Assumptions and limits
+├── 08_documentation/         # Assumptions and limits
+└── archive/                  # Personal working notes
 ```
 
 ## Where to Start

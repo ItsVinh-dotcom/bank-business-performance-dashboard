@@ -1,4 +1,4 @@
-# JD mục tiêu: Quản lý hiệu suất kinh doanh
+# Bối cảnh vai trò: Quản lý hiệu suất kinh doanh
 
 ## Mô tả công việc
 
