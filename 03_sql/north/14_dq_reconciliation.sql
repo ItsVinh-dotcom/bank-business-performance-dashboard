@@ -3,6 +3,7 @@
 -- Đề: fact_incentive có `balance_achievement` và `revenue_achievement` theo chi nhánh–tháng. Tự tính lại hai tỷ lệ này từ fact_performance rồi so sánh. Dòng nào lệch quá 0,0005?
 -- Đầu ra: `month, branch_id, bal_tinh_lai, bal_bang_incentive, rev_tinh_lai, rev_bang_incentive, loai_lech`.
 
+CREATE OR REPLACE VIEW north.v_dq_reconciliation AS
 WITH 
 general_table AS(
 SELECT
@@ -34,8 +35,7 @@ JOIN north.fact_incentive i
 	ON g.month = i.month 
    AND g.branch_id = i.branch_id
 WHERE ABS(g.bal_ach - i.balance_achievement) > 0.0005 
-   OR ABS(rev_tinh_lai - i.revenue_achievement) >0.0005
-ORDER BY branch_id, month
+   OR ABS(rev_tinh_lai - i.revenue_achievement) >0.0005;
 
 /*
 =============================== KẾT LUẬN ===============================

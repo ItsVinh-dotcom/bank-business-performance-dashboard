@@ -19,7 +19,7 @@ JOIN north.dim_branch b ON f.branch_id = b.branch_id
 JOIN north.dim_month m ON f.month = m.month
 JOIN north.dim_product p ON f.product_id = p.product_id
 JOIN north.dim_segment s ON f.segment_id = s.segment_id;
---sử dụng inner join là vì 
+/*
 ---------------------------------THIS IS TESTING VIEW-----------------------------------------
 SELECT COUNT(*) FROM north.v_perf_clean; --result: 504
 
@@ -47,4 +47,4 @@ FROM north.v_perf_clean;
 
 --câu hỏi bảo vệ 1: cách sai lệch theo hướng chưa lọc dòng không có actual_revenue --> tỉ lệ bị thay đổi (giảm xuống) do actual rev giữ nguyên còn plan_rev bị duplicate lên 1 dòng
 --câu hỏi bảo vệ 2: làm view thay vì sửa csv là để tôn trọng data gốc, chỉ dựng view riêng để tiện theo dõi trực tiếp base trên original data. 
-
+*/

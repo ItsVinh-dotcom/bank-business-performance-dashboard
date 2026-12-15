@@ -7,6 +7,7 @@
 -- Định nghĩa vi phạm giống Bài 12: vượt hạn mức không TSBĐ (K15) HOẶC vượt trần hoa hồng (K17).
 
 -- ===== 13a. BN: tháng vi phạm so với tháng không vi phạm =====
+CREATE OR REPLACE VIEW north.v_bn_violation_compare AS
 WITH flagged AS (
 SELECT
 	i.month,
@@ -27,11 +28,11 @@ SELECT
 	ROUND(AVG(revenue_achievement) * 100, 2) AS rev_ach_tb
 FROM flagged
 WHERE branch_id = 'BN'
-GROUP BY vi_pham
-ORDER BY vi_pham DESC;   -- TRUE (Có) lên trước
+GROUP BY vi_pham;
 
 
 -- ===== 13b. Mô phỏng: tháng vi phạm bị cắt incentive về 0 =====
+CREATE OR REPLACE VIEW north.v_incentive_simulation AS
 WITH flagged AS (
 SELECT
 	i.month,
@@ -57,8 +58,7 @@ SELECT
 	RANK() OVER (ORDER BY f.quy_hien_tai DESC) AS hang_truoc,
 	RANK() OVER (ORDER BY f.quy_sau_dieu_kien DESC) AS hang_sau
 FROM fund f
-JOIN north.dim_branch b ON b.branch_id = f.branch_id
-ORDER BY hang_sau;
+JOIN north.dim_branch b ON b.branch_id = f.branch_id;
 
 /*
 Kết quả 13a (BN):

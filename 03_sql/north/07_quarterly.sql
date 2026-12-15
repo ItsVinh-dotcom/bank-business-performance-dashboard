@@ -3,6 +3,7 @@
 -- Đề: Theo quý và chi nhánh: doanh thu đạt bao nhiêu % kế hoạch, dư nợ cuối quý bao nhiêu và đạt bao nhiêu % kế hoạch.
 -- Đầu ra: `quarter, branch_name, rev_ach, actual_balance_end_bn, bal_ach_end`. 24 dòng.
 
+CREATE OR REPLACE VIEW north.v_quarterly AS
 WITH flow AS (
 SELECT
 	quarter,
@@ -31,8 +32,8 @@ SELECT
 	s.actual_balance_end_bn,
 	ROUND(s.bal_ach_end, 2) AS bal_ach_end
 FROM flow f
-JOIN stock s ON f.quarter = s.quarter AND f.branch_name = s.branch_name
-ORDER BY quarter_end_month, branch_name
+JOIN stock s ON f.quarter = s.quarter AND f.branch_name = s.branch_name;
+
 /*
 Kết luận chung
 - Không có chi nhánh x quý nào ở mức đỏ về cả doanh số lẫn dư nợ

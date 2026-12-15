@@ -3,6 +3,7 @@
 -- Đề: Mỗi chi nhánh: có bao nhiêu tháng đạt KPI ≥ 100, tỷ lệ đạt, KPI trung bình, tổng quỹ incentive. Xếp hạng theo tỷ lệ đạt; nếu bằng nhau thì xét KPI trung bình.
 -- Đầu ra: `hang, branch_name, so_thang_dat, ty_le_dat, kpi_tb, tong_incentive_mn`.
 
+CREATE OR REPLACE VIEW north.v_kpi_ranking AS
 WITH kpi AS (
 SELECT
 	branch_id,
@@ -27,8 +28,7 @@ SELECT
 	ROUND(k.kpi_tb, 2) AS kpi_tb,
 	k.tong_incentive_mn
 FROM kpi k
-JOIN north.dim_branch b ON b.branch_id = k.branch_id
-ORDER BY hang;
+JOIN north.dim_branch b ON b.branch_id = k.branch_id;
 
 /*
 Kết quả:

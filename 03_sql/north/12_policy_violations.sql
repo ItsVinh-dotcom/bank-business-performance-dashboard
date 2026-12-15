@@ -3,6 +3,7 @@
 -- Đề: Chi nhánh nào vi phạm hạn mức cho vay không TSBĐ (K15) hoặc trần hoa hồng (K17), vào tháng nào? Tháng đó KPI và incentive bao nhiêu? Hành động đề xuất là gì?
 -- Đầu ra: `month, branch_name, unsecured_loan_ratio, unsecured_loan_limit, commission_ratio, commission_cap, vi_pham` (`'Không TSBĐ'`, `'Hoa hồng'`, `'Cả hai'`), `kpi_score, incentive_pool_mn, hanh_dong`. Chỉ các dòng vi phạm.
 
+CREATE OR REPLACE VIEW north.v_policy_violations AS
 WITH joined AS (
 SELECT
 	p.month,
@@ -35,8 +36,7 @@ SELECT
 	FROM joined
 )
 SELECT * FROM labeled        -- tên CTE chứa vi_pham và hanh_dong
-WHERE vi_pham IS NOT NULL
-ORDER BY month, branch_name;
+WHERE vi_pham IS NOT NULL;
 /*
 Kết quả: 2 dòng, đều là CN Bắc Ninh
   2025-11 | 0.3193 | 0.3000 | 0.0254 | 0.0350 | Không TSBĐ | 104.43 | 21.6
