@@ -1,8 +1,8 @@
 # Từ điển KPI - Bank Business Performance & KPI Dashboard
 
-Tài liệu này định nghĩa các chỉ tiêu dùng chung trong dự án. Mọi số liệu trong dự án là giả lập (xem `02_data/scripts/generate_simulated_data.py`).
+Tài liệu này định nghĩa các chỉ tiêu dùng chung trong dự án. Mọi số liệu trong dự án là giả lập, kịch bản miền Bắc (4 chi nhánh, 01/2025–06/2026; xem `02_data/north_provinces/generate_north_sim.py`).
 
-Quy ước chung: tiền tính theo tỷ VND (bn) cho dư nợ/huy động và triệu VND (mn) cho doanh thu và incentive. Kỳ báo cáo là tháng. Chiều phân tích gồm thời gian, vùng/miền, chi nhánh, phân khúc khách hàng và nhóm sản phẩm.
+Quy ước chung: tiền tính theo tỷ VND (bn) cho dư nợ/huy động và triệu VND (mn) cho doanh thu và incentive. Kỳ báo cáo là tháng. Chiều phân tích gồm thời gian, chi nhánh, phân khúc khách hàng và nhóm sản phẩm.
 
 ## 1. Nhóm chỉ tiêu kế hoạch và thực hiện
 
@@ -44,11 +44,11 @@ Lưu ý khi trình bày: K11 và K12 là cơ chế minh họa, không phải cơ
 |---|---|---|
 | DQ01 | Thiếu giá trị thực tế | `actual_revenue_mn` rỗng |
 | DQ02 | Trùng khóa | Trùng `(month, branch_id, segment_id, product_id)` |
-| DQ03 | Đối chiếu tổng hợp | Tổng dư nợ thực tế theo chi nhánh-tháng trong fact_incentive không khớp với fact_performance |
+| DQ03 | Đối chiếu tổng hợp | `balance_achievement` hoặc `revenue_achievement` theo chi nhánh-tháng trong fact_incentive lệch quá 0,0005 so với tỷ lệ tính lại từ fact_performance |
 | DQ04 | Khóa tham chiếu | `branch_id`, `segment_id`, `product_id` không có trong bảng dim |
 
-Chi tiết truy vấn nằm ở `03_sql/data_quality_checks/`.
+Chi tiết truy vấn nằm ở `03_sql/north/`: DQ02 ở Bài 1, DQ01 ở Bài 2, DQ04 ở Bài 3, DQ03 ở Bài 14.
 
 ## 5. Chiều phân tích
 
-Thời gian: tháng, quý, năm. Địa lý: vùng/miền, chi nhánh. Khách hàng: cá nhân, SME, doanh nghiệp. Sản phẩm: theo `product_group` (Huy động, Tín dụng, Thẻ và thanh toán).
+Thời gian: tháng, quý, năm. Địa lý: chi nhánh. Khách hàng: cá nhân, SME, doanh nghiệp. Sản phẩm: theo `product_group` (Huy động, Tín dụng, Thẻ và thanh toán).

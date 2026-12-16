@@ -69,21 +69,6 @@ table fact_performance
 		displayFolder: 4. Chất lượng dữ liệu
 		lineageTag: 491efba1-53cf-4f28-a995-34cea26791ea
 
-	/// Nhãn lỗi cho từng dòng (tháng × chi nhánh × phân khúc × sản phẩm); trống nếu dòng hợp lệ.
-	measure 'Vấn đề dữ liệu' =
-			VAR OneRow = HASONEVALUE(fact_performance[month]) && HASONEVALUE(fact_performance[branch_id]) && HASONEVALUE(fact_performance[segment_id]) && HASONEVALUE(fact_performance[product_id])
-			VAR RowCount = COUNTROWS(fact_performance)
-			VAR Missing = COUNTROWS(FILTER(fact_performance, ISBLANK(fact_performance[actual_revenue_mn])))
-			RETURN IF(OneRow, SWITCH(TRUE(), RowCount > 1 && Missing > 0, "Trùng khóa, thiếu doanh thu", RowCount > 1, "Trùng khóa", Missing > 0, "Thiếu doanh thu"))
-		displayFolder: 4. Chất lượng dữ liệu
-		lineageTag: 0a7e5d4c-3b2a-4c1d-8e9f-1a2b3c4d5e6f
-
-	/// Doanh thu của dòng lỗi; trống với dòng hợp lệ để bảng chỉ hiện dòng cần kiểm tra.
-	measure 'Doanh thu dòng lỗi' = IF(NOT ISBLANK([Vấn đề dữ liệu]), [Doanh thu thực tế])
-		formatString: #,0
-		displayFolder: 4. Chất lượng dữ liệu
-		lineageTag: 1b8f6e5d-4c3b-4d2e-9f0a-2b3c4d5e6f70
-
 	/// Năm lớn nhất trong phạm vi lọc hiện tại; dùng làm kỳ báo cáo mặc định.
 	measure 'Năm báo cáo' = MAXX(ALLSELECTED(dim_month), dim_month[year])
 		formatString: 0
@@ -175,6 +160,21 @@ table fact_performance
 		formatString: 0.0%
 		displayFolder: 5. So sánh thời gian
 		lineageTag: 66d6d2c4-4a98-46d0-8f8f-52108047d785
+
+	/// Nhãn lỗi cho từng dòng (tháng × chi nhánh × phân khúc × sản phẩm); trống nếu dòng hợp lệ.
+	measure 'Vấn đề dữ liệu' =
+			VAR OneRow = HASONEVALUE(fact_performance[month]) && HASONEVALUE(fact_performance[branch_id]) && HASONEVALUE(fact_performance[segment_id]) && HASONEVALUE(fact_performance[product_id])
+			VAR RowCount = COUNTROWS(fact_performance)
+			VAR Missing = COUNTROWS(FILTER(fact_performance, ISBLANK(fact_performance[actual_revenue_mn])))
+			RETURN IF(OneRow, SWITCH(TRUE(), RowCount > 1 && Missing > 0, "Trùng khóa, thiếu doanh thu", RowCount > 1, "Trùng khóa", Missing > 0, "Thiếu doanh thu"))
+		displayFolder: 4. Chất lượng dữ liệu
+		lineageTag: 0a7e5d4c-3b2a-4c1d-8e9f-1a2b3c4d5e6f
+
+	/// Doanh thu của dòng lỗi; trống với dòng hợp lệ để bảng chỉ hiện dòng cần kiểm tra.
+	measure 'Doanh thu dòng lỗi' = IF(NOT ISBLANK([Vấn đề dữ liệu]), [Doanh thu thực tế])
+		formatString: #,0
+		displayFolder: 4. Chất lượng dữ liệu
+		lineageTag: 1b8f6e5d-4c3b-4d2e-9f0a-2b3c4d5e6f70
 
 	column month
 		dataType: string

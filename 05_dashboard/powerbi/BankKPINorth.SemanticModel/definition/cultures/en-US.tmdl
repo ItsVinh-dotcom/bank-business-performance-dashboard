@@ -1041,16 +1041,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.582
 			          }
-			        },
-			        {
-			          "Doanh thu thực tế (triệu đồng)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -5505,6 +5495,48 @@ cultureInfo en-US
 			        },
 			        {
 			          "Quý": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_performance.vấn_đề_dữ_liệu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_performance",
+			          "ConceptualProperty": "Vấn đề dữ liệu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vấn đề": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_performance.doanh_thu_dòng_lỗi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_performance",
+			          "ConceptualProperty": "Doanh thu dòng lỗi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Doanh thu thực tế (triệu đồng)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
