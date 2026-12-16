@@ -60,6 +60,7 @@
     }
   ],
   "settings": {
-    "useEnhancedTooltips": false
+    "useEnhancedTooltips": false,
+    "filterPaneHiddenInEditMode": true
   }
 }

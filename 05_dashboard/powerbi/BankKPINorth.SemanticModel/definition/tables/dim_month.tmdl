@@ -36,9 +36,9 @@ table dim_month
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Documents\03_career\Projects\bank-business-performance-dashboard\02_data\north_provinces\dim_month.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"year", Int64.Type}, {"month_num", Int64.Type}, {"quarter", type text}})
+				    Source = PostgreSQL.Database("localhost", "bank_kpi"),
+				    Data = Source{[Schema="north", Item="dim_month"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"month", type text}, {"year", Int64.Type}, {"month_num", Int64.Type}, {"quarter", type text}})
 				in
 				    Typed
 

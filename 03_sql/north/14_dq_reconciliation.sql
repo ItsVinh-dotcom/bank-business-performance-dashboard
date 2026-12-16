@@ -55,7 +55,10 @@ Lý do: bảng thô có 1 dòng bị chép 2 lần (Bài 1: HP, 2025-07, DN, TGK
   Ví dụ đơn giản: 3 sản phẩm, kế hoạch 100/100/100, thực tế 95/95/110 → 300/300 = 1,00.
   Chép thừa dòng 110 → 410/400 = 1,025 → lệch.
   v_perf_clean đã xóa dòng chép thừa (Bài 4) nên không bị lệch.
-TODO: tự chạy lại bản thô để xác nhận con số HP 2025-07.
+Đã chạy lại trên bản thô (16/12/2026): đúng 3 dòng, HP 2025-07 lệch Balance 0,9969 so với 0,9961.
+  Revenue của HP 2025-07 cũng lệch nhưng chỉ 0,0002 (0,98956 so với 0,9898), dưới ngưỡng 0,0005 nên không bị gắn cờ.
+  2 dòng HN không đổi giữa bản thô và bản sạch: v_perf_clean chỉ xóa dòng trùng, còn dòng NULL chỉ đánh dấu (has_revenue),
+  không xóa, vì xóa thì mất luôn số kế hoạch thật.
 
 --- Kết luận chính ---
 1. Bảng incentive được tính TRƯỚC khi dữ liệu doanh thu bị mất.
@@ -65,13 +68,14 @@ TODO: tự chạy lại bản thô để xác nhận con số HP 2025-07.
 2. Đối soát với bảng tổng hợp bắt được cả lỗi trùng (Bài 1) lẫn lỗi thiếu (Bài 2).
    Đây là một lớp kiểm tra thứ hai, độc lập với việc kiểm tra từng lỗi riêng lẻ.
 
---- Câu hỏi bảo vệ (TỰ TRẢ LỜI) ---
+--- Câu hỏi bảo vệ ---
 1. Vì sao dùng ngưỡng 0,0005 mà không dùng dấu = ?
-   TODO: vì dùng = thì chênh lệch dù rất nhỏ cũng bị tính vào, không cần thiết. số đã được làm tròn 4 chữ số thập phân. chỉ cần những chênh lệch ở mức 0.0005 tùy theo cách đặt số
+   Vì dùng = thì chênh lệch dù rất nhỏ cũng bị tính vào, không cần thiết. Số trong bảng incentive đã được làm tròn 4 chữ số thập phân,
+   nên chỉ cần bắt những chênh lệch từ 0,0005 trở lên (tùy theo cách làm tròn số).
 2. Bảng tổng hợp và bảng chi tiết lệch nhau thì tin bảng nào? Xử lý thế nào trước khi phát hành báo cáo?
-   TODO: Không tin bảng nào cho tới khi tìm ra nguyên nhân lệch, tìm nguyên nhân lệch, sửa ở nguồn có lỗi và cuối cùng ghi lại, báo cáo với người phụ trách dữ liệu và người dùng báo cáo
+   Không tin bảng nào cho tới khi tìm ra nguyên nhân lệch. Tìm nguyên nhân, sửa ở nguồn có lỗi, cuối cùng ghi lại
+   và báo cáo với người phụ trách dữ liệu và người dùng báo cáo.
 3. Nếu loại dòng NULL khỏi cả kế hoạch, HN 2025-03 khớp nhưng HN 2025-12 vẫn lệch nhẹ. Vì sao?
-   TODO: 
 	Loại dòng NULL khỏi cả kế hoạch nghĩa là đoán dòng bị mất có tỷ lệ giống các dòng còn lại.
 	HN 2025-03: dòng bị mất có tỷ lệ gần bằng mức chung → đoán đúng → khớp.
 	HN 2025-12: dòng bị mất có tỷ lệ khác mức chung → đoán sai → vẫn lệch nhẹ.

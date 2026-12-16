@@ -17,9 +17,9 @@ table dim_segment
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("D:\Documents\03_career\Projects\bank-business-performance-dashboard\02_data\north_provinces\dim_segment.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"segment_id", type text}, {"segment_name", type text}})
+				    Source = PostgreSQL.Database("localhost", "bank_kpi"),
+				    Data = Source{[Schema="north", Item="dim_segment"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"segment_id", type text}, {"segment_name", type text}})
 				in
 				    Typed
 
