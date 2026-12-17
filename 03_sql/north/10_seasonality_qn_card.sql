@@ -1,6 +1,5 @@
--- Bài 10. Mùa vụ: thẻ tín dụng Quảng Ninh — `10_seasonality_qn_card.sql`
--- Schema: north | PostgreSQL 17 | Spec: archive/sql_walkthrough.md
--- Đề: Thẻ tín dụng ở Quảng Ninh vượt kế hoạch vào tháng nào? Đó là xu hướng hay mùa vụ?
+-- 10_seasonality_qn_card.sql — Mùa vụ: thẻ tín dụng Quảng Ninh
+-- Mục đích: Thẻ tín dụng ở Quảng Ninh vượt kế hoạch vào tháng nào? Đó là xu hướng hay mùa vụ?
 -- Đầu ra: `month, plan_balance_bn, actual_balance_bn, bal_ach, la_thang_vuot_110` (1/0). 18 dòng.
 
 SELECT
@@ -26,8 +25,8 @@ Kết luận:
   -> Tỷ lệ đạt thấp vì kế hoạch tăng nhanh hơn thực tế.
 - Đề xuất: đặt kế hoạch theo mùa vụ (hè cao, ngoài hè thấp) thay vì cộng một tỷ lệ cố định cho mọi tháng. 
   Kế hoạch đang tăng nhanh hơn so với thực tế. Số thực tế của 2026 cùng kỳ vẫn đang cao hơn so với 2025. 
-Câu hỏi bảo vệ:
-- Nếu đặt plan 2026 theo mức hè 2025 thì sẽ liên tục không đạt kế hoạch do hè 2025 có thể là một chiến dịch nào đó, nếu lấy số này để base theo thì hè 2026 plan sẽ quá cao, đơn vị không đạt và có thể bị mất thưởng & đánh giá sai
-- Muốn khẳng định đây là mùa vụ --> cần dữ liệu của tổng ít nhất 3 mùa hè liên tiếp để có thể xác định được điều này
-  Ngoài ra cần so sánh thêm thẻ tín dụng ở các chi nhánh khác vào cùng khoảng thời gian để xác định rõ có phải là do chi nhánh hay do mùa vụ thật sự
+Ghi chú:
+- Không nên đặt kế hoạch 2026 theo mức hè 2025: nếu hè 2025 là do một chiến dịch thì kế hoạch sẽ quá cao,
+  chi nhánh không đạt và bị đánh giá sai.
+- Muốn khẳng định là mùa vụ cần dữ liệu ít nhất 3 mùa hè, và so với thẻ tín dụng ở các chi nhánh khác cùng thời điểm.
 */

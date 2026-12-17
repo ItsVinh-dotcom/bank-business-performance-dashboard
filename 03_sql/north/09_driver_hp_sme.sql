@@ -1,6 +1,5 @@
--- Bài 9. Nguyên nhân của HP – SME — `09_driver_hp_sme.sql`
--- Schema: north | PostgreSQL 17 | Spec: archive/sql_walkthrough.md
--- Đề: HP – SME hụt từ khi nào và do đâu: số khách hàng mới, quy mô dư nợ hay lợi suất?
+-- 09_driver_hp_sme.sql — Nguyên nhân của HP – SME
+-- Mục đích: HP – SME hụt từ khi nào và do đâu: số khách hàng mới, quy mô dư nợ hay lợi suất?
 -- Đầu ra: `product_name, giai_doan` (`'2025'`, `'2026H1'`), `bal_ach, rev_ach, new_ach`. 4 dòng.
 
 SELECT
@@ -24,7 +23,6 @@ Kết luận: cho riêng phân khúc SME của CN Hải Phòng
 - Từ 2026 cả hai dòng sản phẩm cùng hụt ở mức ~9%
 - Các tỉ lệ bằng nhau là do số lượng khách hàng mới giảm đồng loạt, không phải giá hay cơ cấu sản phẩm
 ----> Action: xem lại kênh tiếp cận khách hàng SME ở Hải Phòng, không giảm lãi suất	
-Câu hỏi bảo vệ:
-1. Nguyên nhân nghiêng về giá hoặc lợi suất. "vì doanh thu ≈ dư nợ × lợi suất; dư nợ gần đạt mà doanh thu hụt nhiều thì lợi suất trên mỗi đồng dư nợ đã giảm (hạ lãi suất, miễn phí, hoặc chuyển sang sản phẩm lợi suất thấp)."
-2. month là kiểu text an toàn khi cả cột có cùng một cấu trúc giá trị: yyyy-mm. nếu như không trúng thì có thể convert sang kiểu date hoặc là đổi cột so sánh, ví dụ như lấy cột year hoặc month
+Ghi chú kỹ thuật:
+- So sánh month >= '2026-01' trên kiểu text an toàn vì cả cột cùng định dạng 'YYYY-MM'.
 */

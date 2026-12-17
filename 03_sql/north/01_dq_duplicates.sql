@@ -1,6 +1,8 @@
--- Bài 1 — DQ02: trùng khóa trong fact_performance
--- Câu hỏi: Có dòng nào trùng khóa (month, branch_id, segment_id, product_id) không?
--- Đáp số kỳ vọng: 1 khóa (2025-07, HP, DN, TGKH) xuất hiện 2 lần
+-- 01_dq_duplicates.sql — DQ02: trùng khóa trong fact_performance
+-- Khóa nghiệp vụ: (month, branch_id, segment_id, product_id)
+
+-- 1. Khóa nào xuất hiện hơn 1 lần?
+--    Kết quả: 1 khóa (2025-07, HP, DN, TGKH) xuất hiện 2 lần.
 SELECT
 	month,
 	branch_id,
@@ -15,9 +17,8 @@ GROUP BY
 	product_id
 HAVING COUNT(*) > 1
 ORDER BY solan DESC;
--- 
 
--- Câu 2: Dữ liệu có thực sự trùng nhau ở toàn bộ các giá trị, hay là chỉ trùng ở các dữ liệu khóa?
+-- 2. Trùng toàn bộ giá trị (chép thừa) hay chỉ trùng khóa (hai bản ghi khác nhau)?
 SELECT
 	month, branch_id, segment_id, product_id, plan_balance_bn, actual_balance_bn, plan_revenue_mn, actual_revenue_mn, plan_new_customers, actual_new_customers,
 	COUNT(*) AS solan
@@ -26,7 +27,7 @@ GROUP BY
 	month, branch_id, segment_id, product_id, plan_balance_bn, actual_balance_bn, plan_revenue_mn, actual_revenue_mn, plan_new_customers, actual_new_customers
 HAVING COUNT(*) > 1
 ORDER BY solan DESC;
--- Kết quả câu 2: trùng toàn bộ giá trị, không chỉ trùng khóa (dòng chép thừa có dư nợ thực tế 232,95 tỷ).
+-- Kết quả: trùng toàn bộ giá trị, tức là dòng chép thừa (dư nợ thực tế 232,95 tỷ).
 -- Kết luận:
 -- - Số dư thực tế HP tháng 7/2025 bị thổi lên khoảng 12%, nhưng tỷ lệ hoàn thành chỉ lệch 0,08 điểm %.
 -- - Lý do: dòng trùng bị cộng hai lần ở cả kế hoạch lẫn thực tế, nên khi chia thì gần như triệt tiêu nhau.

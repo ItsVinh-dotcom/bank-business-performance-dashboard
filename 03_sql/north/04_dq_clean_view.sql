@@ -1,4 +1,8 @@
----------------------------------THIS IS CREATING VIEW-----------------------------------------
+-- 04_dq_clean_view.sql — View sạch v_perf_clean, mọi view phân tích phía sau đọc từ đây
+-- - Bỏ dòng chép thừa (DISTINCT trên toàn bộ cột, xem 01).
+-- - Giữ dòng thiếu doanh thu nhưng gắn cờ has_revenue = 0 (xem 02): xóa thì mất luôn số kế hoạch thật.
+-- - Ghép tên chi nhánh, phân khúc, sản phẩm, năm, quý để phân tích.
+-- - Không sửa CSV gốc: dữ liệu gốc giữ nguyên, phần làm sạch nằm trong view để kiểm tra lại được.
 CREATE OR REPLACE VIEW north.v_perf_clean AS 
 WITH fact_dedup AS (
 	SELECT DISTINCT month, branch_id, segment_id, product_id, plan_balance_bn, actual_balance_bn, plan_revenue_mn, actual_revenue_mn, plan_new_customers, actual_new_customers
@@ -20,31 +24,31 @@ JOIN north.dim_month m ON f.month = m.month
 JOIN north.dim_product p ON f.product_id = p.product_id
 JOIN north.dim_segment s ON f.segment_id = s.segment_id;
 /*
----------------------------------THIS IS TESTING VIEW-----------------------------------------
+Kiểm tra view (chạy tay khi cần):
 SELECT COUNT(*) FROM north.v_perf_clean; --result: 504
 
 SELECT SUM(has_revenue) FROM north.v_perf_clean; --result: 502
 
-----cách sai: không loại dòng thiếu-------
+-- Không loại dòng thiếu: tỷ lệ bị kéo thấp
 SELECT
 	SUM(plan_revenue_mn) AS tong_ke_hoach,
 	SUM(actual_revenue_mn) AS tong_thuc_te,
 	ROUND( SUM(actual_revenue_mn) / SUM(plan_revenue_mn) * 100, 2) AS REV_ACH --result: 99.84
 FROM north.v_perf_clean;
-------cách A: thêm lọc has_revenue = 1----
+-- Cách A: lọc has_revenue = 1
 SELECT 
 	SUM(plan_revenue_mn) AS tong_ke_hoach,
 	SUM(actual_revenue_mn) AS tong_thuc_te,
 	ROUND( SUM(actual_revenue_mn) / SUM(plan_revenue_mn) * 100, 2) AS REV_ACH --result: 100.29
 FROM north.v_perf_clean
 WHERE has_revenue = 1;
-------cách B: thêm lọc has_revenue = 1 trực tiếp từ plan_revenue_mn----
+-- Cách B: chỉ loại phần kế hoạch của dòng thiếu, kết quả giống cách A
 SELECT
 	SUM(CASE WHEN has_revenue = 1 THEN plan_revenue_mn END) AS tong_ke_hoach,
 	SUM(actual_revenue_mn) AS tong_thuc_te,
 	ROUND( SUM(actual_revenue_mn) / SUM(CASE WHEN has_revenue = 1 THEN plan_revenue_mn END) * 100, 2) AS REV_ACH --result: 100.29
 FROM north.v_perf_clean;
 
---câu hỏi bảo vệ 1: cách sai lệch theo hướng chưa lọc dòng không có actual_revenue --> tỉ lệ bị thay đổi (giảm xuống) do actual rev giữ nguyên còn plan_rev bị duplicate lên 1 dòng
---câu hỏi bảo vệ 2: làm view thay vì sửa csv là để tôn trọng data gốc, chỉ dựng view riêng để tiện theo dõi trực tiếp base trên original data. 
+-- Kết luận: không loại dòng thiếu thì toàn miền Bắc đạt 99,84%; loại đúng thì 100,29%.
+-- Chỉ 2 dòng NULL đã đổi kết luận từ "hụt kế hoạch" sang "vượt kế hoạch".
 */

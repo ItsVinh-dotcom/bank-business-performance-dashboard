@@ -1,4 +1,4 @@
---- Toàn miền Bắc mỗi tháng doanh thu đạt bao nhiêu % kế hoạch ---
+-- 05_monthly_revenue.sql — Toàn miền Bắc mỗi tháng đạt bao nhiêu % kế hoạch doanh thu
 CREATE OR REPLACE VIEW north.v_monthly_revenue AS 
 SELECT 
 	month,
@@ -11,4 +11,5 @@ WHERE has_revenue = 1
 GROUP BY month;
 -- Kết luận: Toàn miền Bắc đạt 99–102% kế hoạch doanh thu mỗi tháng (cao nhất 2025-11: 101,76%; thấp nhất 2026-05: 99,14%),
 -- nhưng từ 2026-02 trở đi cả 5 tháng đều dưới 100% → xu hướng đi xuống, cần tách theo chi nhánh/sản phẩm để tìm nguồn hụt.
--- AVG của tỷ lệ cho mỗi dòng trọng số bằng nhau, nên sản phẩm nhỏ đạt cao sẽ che sản phẩm lớn đạt thấp. Tỷ lệ hoàn thành phải là tổng thực tế chia tổng kế hoạch, để dòng lớn có trọng số lớn
+-- Tỷ lệ = tổng thực tế / tổng kế hoạch, không lấy AVG của tỷ lệ từng dòng: AVG cho mỗi dòng trọng số bằng nhau,
+-- nên sản phẩm nhỏ đạt cao sẽ che sản phẩm lớn đạt thấp.

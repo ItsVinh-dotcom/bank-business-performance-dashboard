@@ -1,12 +1,11 @@
--- Bài 6. Bản đồ nhiệt chi nhánh × tháng — `06_branch_month_heatmap.sql`
--- Schema: north | PostgreSQL 17 | Spec: archive/sql_walkthrough.md
--- Đề: Tỷ lệ hoàn thành dư nợ (BAL_ACH) của từng chi nhánh theo từng tháng, kèm trạng thái màu.
+-- 06_branch_month_heatmap.sql — Bản đồ nhiệt chi nhánh × tháng
+-- Mục đích: Tỷ lệ hoàn thành dư nợ (BAL_ACH) của từng chi nhánh theo từng tháng, kèm trạng thái màu.
 -- Đầu ra: `month, branch_name, plan_balance_bn, actual_balance_bn, bal_ach, trang_thai` (`'Đạt'`, `'Cảnh báo'`, `'Đỏ'`). 72 dòng.
 
 /*
-Kết luận 1: Không có ô nào bị đỏ
-Kết luận 2: Không có ô nào đạt mức "Đỏ" tức dưới 95%, nhưng chi nhánh Hải Phòng đạt mức cảnh báo liên tục trong 7 tháng, bao gồm T12-25 và 6 tháng đầu năm 2026
-HP tháng 11/2025 là Đạt
+Kết luận:
+- Không có ô nào ở mức "Đỏ" (dưới 95%).
+- CN Hải Phòng ở mức Cảnh báo liên tục 7 tháng: T12/2025 và 6 tháng đầu 2026 (T11/2025 vẫn Đạt).
 */
 CREATE OR REPLACE VIEW north.v_branch_month_heatmap AS
 WITH general_table AS(
@@ -38,11 +37,10 @@ SELECT * FROM heatmap;
 
 
 /*
---check 1--
+-- Kiểm tra (chạy tay):
 SELECT trang_thai, COUNT(*) AS soluong
 FROM north.v_branch_month_heatmap
 GROUP BY trang_thai; -- kết quả: 43 đạt, 29 cảnh báo
---check 2--
 SELECT 
 	branch_name,
 	month,
@@ -83,7 +81,7 @@ FROM general_table
 SELECT * FROM heatmap;
 
 /*
---check 6b-- (ra số trong phần kết luận bên dưới)
+-- Kiểm tra 6b (ra số trong phần kết luận bên dưới):
 SELECT
 	product_group,
 	trang_thai,
@@ -100,8 +98,8 @@ Kết luận:
 	+ Thẻ & thanh toán: 32 đạt, 40 cảnh báo
 	+ Tín dụng: 44 đạt, 28 cảnh báo
 - Nhóm thẻ & thanh toán kéo xuống nhiều nhất (nhiều ô cảnh báo nhất)
-- Không thể gộp 2 nhóm vì bản chất huy động và tín dụng là hai hình thức kinh doanh khác nhau
-	+ huy động: khách hàng gửi tiền vào ngân hàng. đứng ở view ngân hàng, khoản tiền này dc coi là nợ của ngân hàng phải trả cho khách hàng 
-	+ tín dụng: mua trước trả sau. đứng ở view ngân hàng, khoản tiền này dc coi là nợ của khách hàng phải trả cho ngân hàng
---> hai hình thức này nếu gộp vào nhau sẽ bù trừ lẫn nhau và cho ra kết quả báo cáo đẹp. --> khó phát hiện được các chỉ số xấu hoặc có vấn đề
+- Không nên gộp Huy động và Tín dụng vào một tỷ lệ:
+	+ Huy động: tiền khách gửi, là nợ của ngân hàng phải trả khách.
+	+ Tín dụng: tiền ngân hàng cho vay, là nợ của khách phải trả ngân hàng.
+	+ Gộp lại thì hai nhóm bù trừ nhau, báo cáo trông đẹp và che mất chỉ số xấu.
 */

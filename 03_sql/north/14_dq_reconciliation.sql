@@ -1,6 +1,5 @@
--- Bài 14. DQ03: đối soát bảng tổng hợp với bảng chi tiết — `14_dq_reconciliation.sql`
--- Schema: north | PostgreSQL 17 | Spec: archive/sql_walkthrough.md
--- Đề: fact_incentive có `balance_achievement` và `revenue_achievement` theo chi nhánh–tháng. Tự tính lại hai tỷ lệ này từ fact_performance rồi so sánh. Dòng nào lệch quá 0,0005?
+-- 14_dq_reconciliation.sql — DQ03: đối soát bảng tổng hợp với bảng chi tiết
+-- Mục đích: fact_incentive có `balance_achievement` và `revenue_achievement` theo chi nhánh–tháng. Tự tính lại hai tỷ lệ này từ fact_performance rồi so sánh. Dòng nào lệch quá 0,0005?
 -- Đầu ra: `month, branch_id, bal_tinh_lai, bal_bang_incentive, rev_tinh_lai, rev_bang_incentive, loai_lech`.
 
 CREATE OR REPLACE VIEW north.v_dq_reconciliation AS
@@ -42,19 +41,19 @@ WHERE ABS(g.bal_ach - i.balance_achievement) > 0.0005
 
 --- Kết quả 1: dùng v_perf_clean (dữ liệu đã làm sạch) ---
 Có 2 dòng lệch, đều thuộc HN, đều lệch Revenue:
-  - HN 2025-03: tôi tính ra 0,8507, bảng incentive ghi 1,0190
-  - HN 2025-12: tôi tính ra 0,9883, bảng incentive ghi 1,0072
-Lý do: đây đúng là 2 tháng bị thiếu doanh thu thực tế (NULL) ở Bài 2.
-  Kế hoạch vẫn cộng đủ, còn thực tế bị mất một dòng, nên tỷ lệ tôi tính ra bị thấp hơn.
+  - HN 2025-03: tính lại ra 0,8507, bảng incentive ghi 1,0190
+  - HN 2025-12: tính lại ra 0,9883, bảng incentive ghi 1,0072
+Lý do: đây đúng là 2 tháng bị thiếu doanh thu thực tế (NULL) ở 02.
+  Kế hoạch vẫn cộng đủ, còn thực tế bị mất một dòng, nên tỷ lệ tính ra bị thấp hơn.
 Balance khớp 100%.
 
 --- Kết quả 2: dùng fact_performance (dữ liệu thô) ---
 Ngoài 2 dòng trên, có thêm HP 2025-07 lệch Balance (0,9969 so với 0,9961).
-Lý do: bảng thô có 1 dòng bị chép 2 lần (Bài 1: HP, 2025-07, DN, TGKH).
+Lý do: bảng thô có 1 dòng bị chép 2 lần (xem 01: HP, 2025-07, DN, TGKH).
   Dòng đó bị cộng 2 lần, nên tổng của HP tháng 7 bị sai và tỷ lệ bị lệch.
   Ví dụ đơn giản: 3 sản phẩm, kế hoạch 100/100/100, thực tế 95/95/110 → 300/300 = 1,00.
   Chép thừa dòng 110 → 410/400 = 1,025 → lệch.
-  v_perf_clean đã xóa dòng chép thừa (Bài 4) nên không bị lệch.
+  v_perf_clean đã xóa dòng chép thừa (xem 04) nên không bị lệch.
 Đã chạy lại trên bản thô (16/12/2026): đúng 3 dòng, HP 2025-07 lệch Balance 0,9969 so với 0,9961.
   Revenue của HP 2025-07 cũng lệch nhưng chỉ 0,0002 (0,98956 so với 0,9898), dưới ngưỡng 0,0005 nên không bị gắn cờ.
   2 dòng HN không đổi giữa bản thô và bản sạch: v_perf_clean chỉ xóa dòng trùng, còn dòng NULL chỉ đánh dấu (has_revenue),
@@ -65,19 +64,13 @@ Lý do: bảng thô có 1 dòng bị chép 2 lần (Bài 1: HP, 2025-07, DN, TGK
    Bằng chứng: bảng incentive ghi HN 2025-03 đạt 101,9%, còn dữ liệu hiện tại chỉ ra 85,1%.
    Nếu ai đó tính lại thưởng từ dữ liệu hiện tại mà không xử lý NULL,
    HN tháng 3/2025 sẽ bị tính thiếu thưởng.
-2. Đối soát với bảng tổng hợp bắt được cả lỗi trùng (Bài 1) lẫn lỗi thiếu (Bài 2).
+2. Đối soát với bảng tổng hợp bắt được cả lỗi trùng (xem 01) lẫn lỗi thiếu (xem 02).
    Đây là một lớp kiểm tra thứ hai, độc lập với việc kiểm tra từng lỗi riêng lẻ.
 
---- Câu hỏi bảo vệ ---
-1. Vì sao dùng ngưỡng 0,0005 mà không dùng dấu = ?
-   Vì dùng = thì chênh lệch dù rất nhỏ cũng bị tính vào, không cần thiết. Số trong bảng incentive đã được làm tròn 4 chữ số thập phân,
-   nên chỉ cần bắt những chênh lệch từ 0,0005 trở lên (tùy theo cách làm tròn số).
-2. Bảng tổng hợp và bảng chi tiết lệch nhau thì tin bảng nào? Xử lý thế nào trước khi phát hành báo cáo?
-   Không tin bảng nào cho tới khi tìm ra nguyên nhân lệch. Tìm nguyên nhân, sửa ở nguồn có lỗi, cuối cùng ghi lại
-   và báo cáo với người phụ trách dữ liệu và người dùng báo cáo.
-3. Nếu loại dòng NULL khỏi cả kế hoạch, HN 2025-03 khớp nhưng HN 2025-12 vẫn lệch nhẹ. Vì sao?
-	Loại dòng NULL khỏi cả kế hoạch nghĩa là đoán dòng bị mất có tỷ lệ giống các dòng còn lại.
-	HN 2025-03: dòng bị mất có tỷ lệ gần bằng mức chung → đoán đúng → khớp.
-	HN 2025-12: dòng bị mất có tỷ lệ khác mức chung → đoán sai → vẫn lệch nhẹ.
-	→ Loại NULL không khôi phục được số thật, chỉ là ước lượng.
+--- Ghi chú ---
+- Ngưỡng 0,0005 thay vì so bằng: số trong fact_incentive đã làm tròn 4 chữ số thập phân.
+- Khi bảng tổng hợp và bảng chi tiết lệch nhau: chưa tin bảng nào cho tới khi tìm ra nguyên nhân, sửa ở nguồn lỗi,
+  ghi lại và báo người phụ trách dữ liệu trước khi phát hành báo cáo.
+- Loại dòng NULL khỏi cả kế hoạch chỉ là ước lượng (giả định dòng mất có tỷ lệ giống phần còn lại),
+  không khôi phục được số thật: HN 2025-03 khớp, HN 2025-12 vẫn lệch nhẹ.
 */
