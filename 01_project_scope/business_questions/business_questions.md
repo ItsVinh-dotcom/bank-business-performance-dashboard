@@ -1,25 +1,25 @@
-# Câu hỏi nghiệp vụ
+# Business Questions
 
-Các câu hỏi dưới đây là khung làm việc của dự án, bám theo mô tả công việc trong JD. Mỗi câu hỏi được trả lời bằng ít nhất một truy vấn SQL, một bảng hoặc trang dashboard, và một nhận định trong `06_recommendations`.
+The questions below frame the project and follow the job description (JD). Each question is answered by at least one SQL query, one dashboard table or page, and one finding in `06_recommendations`.
 
-## A. Quản trị hiệu suất kinh doanh (JD mục 1)
+## A. Business Performance Management (JD item 1)
 
-1. Dư nợ và doanh thu từng chi nhánh, từng phân khúc đang đạt bao nhiêu so với kế hoạch, theo từng tháng và từng quý?
-2. Cơ chế KPI hiện tại có khuyến khích đúng hành vi không? Chi nhánh nào đạt KPI nhưng doanh thu thấp, hoặc ngược lại?
-3. Quỹ incentive phân bổ có tương xứng với mức hoàn thành thực tế không?
-4. Các chi nhánh vi phạm hạn mức cho vay không có tài sản bảo đảm hoặc trần hoa hồng trong những tháng nào?
+1. How do loan balance and revenue compare with the plan for each branch and segment, by month and by quarter?
+2. Does the current KPI scheme reward the right behavior? Which branches meet their KPI but have low revenue, or the opposite?
+3. Is the incentive pool allocated in line with actual achievement?
+4. In which months did branches go over the unsecured lending limit or the commission cap?
 
-## B. Kế hoạch kinh doanh và dự báo (JD mục 2)
+## B. Business Planning and Forecasting (JD item 2)
 
-5. Nguyên nhân chính của chênh lệch kế hoạch - thực tế là gì: số khách hàng mới, mix sản phẩm, hay quy mô dư nợ bình quân?
-6. Nếu xu hướng hiện tại tiếp tục, cuối năm 2026 từng chi nhánh dự kiến đạt bao nhiêu phần trăm kế hoạch?
-7. Cần điều chỉnh kế hoạch quý tới ở đâu, và điều chỉnh bao nhiêu?
+5. What is the main cause of the plan vs. actual gap: number of new customers, product mix, or average balance size?
+6. If the current trend continues, what percentage of the plan will each branch reach by the end of 2026?
+7. Where should next quarter's plan be adjusted, and by how much?
 
-## C. Báo cáo quản trị định kỳ theo đơn vị/vùng/miền (JD mục 3)
+## C. Periodic Management Reporting by Unit / Region (JD item 3)
 
-8. Một báo cáo tháng một trang cho lãnh đạo khối cần có những chỉ số nào để ra quyết định trong 5 phút?
-9. Khi có dữ liệu thiếu hoặc trùng, số liệu trên báo cáo có bị sai lệch không và sai bao nhiêu?
+8. Which metrics does a one-page monthly report for division leaders need, so they can make a decision in 5 minutes?
+9. When data is missing or duplicated, are the reported numbers wrong, and by how much?
 
-## Đầu ra mong muốn
+## Expected Outputs
 
-Một dashboard Power BI với bốn trang (tổng quan, plan vs actual, chính sách và incentive, chất lượng dữ liệu), một bộ truy vấn SQL có thể tái sử dụng, một bản phân tích nguyên nhân chênh lệch, và ba đến năm khuyến nghị quản trị có định lượng.
+A Power BI dashboard with four pages (overview, plan vs. actual, policy and incentives, data quality), a set of reusable SQL queries, a variance driver analysis, and three to five quantified management recommendations.
