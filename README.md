@@ -127,18 +127,10 @@ bank-business-performance-dashboard/
 │   └── north_provinces/      # CSV data + generator script
 ├── 03_sql/
 │   └── north/                # PostgreSQL scripts (see table above)
-├── 05_dashboard/
-│   ├── powerbi/              # DashboardMienBac.pbip, semantic model BankKPINorth, spec
-│   └── exports/screenshots/  # Dashboard images
+└── 05_dashboard/
+    ├── powerbi/              # DashboardMienBac.pbip, semantic model BankKPINorth, spec
+    └── exports/screenshots/  # Dashboard images
 ```
-
-<details>
-<summary>Earlier version (general dataset)</summary>
-
-The first version of this project used a broader simulated dataset (6 branches across Vietnam). Its files are kept for reference but are not used by the dashboard:
-`02_data/raw_simulated/`, `02_data/reference/`, `02_data/scripts/`, `03_sql/queries/`, `03_sql/data_quality_checks/`, `04_analysis/`, `06_recommendations/`, `07_presentation/`, `05_dashboard/powerbi/BankKPI.SemanticModel/`, `05_dashboard/powerbi/dashboard_spec.md`, `08_documentation/`.
-
-</details>
 
 ## Data & Privacy
 
