@@ -27,3 +27,6 @@ Claude outputs/
 .playwright-mcp/
 desktop.ini
 ~$*
+
+# Ghi chú ôn tập cá nhân (chỉ giữ trên máy, không đẩy lên GitHub)
+archive/

@@ -1,14 +1,14 @@
 # Bank Business Performance & KPI Dashboard
 
-**Plan vs. actual analysis for bank branches: KPI design, data quality checks, variance drivers, and a Power BI dashboard.**
+**Plan vs. actual analysis for 4 bank branches in Northern Vietnam: KPI design, data quality checks, variance drivers, and a Power BI dashboard on PostgreSQL.**
 
-![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Domain](https://img.shields.io/badge/Domain-Banking%20Performance-blue)
 
 > [!NOTE]
-> **All data is simulated.** Branch names, sizes, policies, and results are made up. They do not represent any real bank or region. Scripts use a fixed seed, so the data can be recreated.
+> **All data is simulated.** Branch names, sizes, policies, and results are made up. They do not represent any real bank. The generator uses a fixed seed, so the data can be recreated.
 
 ---
 
@@ -16,68 +16,81 @@
 
 This project follows the work of a business performance analyst at a bank: define the management questions, agree on KPIs, check the data, compare plan vs. actual, build a dashboard, and turn the findings into actions.
 
-The goal is to turn monthly numbers into information that managers can use to track branch performance, spot risks, and make decisions.
-
 ## Business Questions
 
-- Which branches, segments, and products are on plan or off plan? Does the gap come from loan balance, revenue, or new customers?
+- Which branches, segments, and products are off plan? Does the gap come from balance, revenue, or new customers?
 - Does the KPI and incentive scheme reward the right growth, while respecting policy limits?
-- How do missing values, duplicate keys, or broken reference keys change the reported numbers?
-- What should managers do first, which metric should they track, and by when?
+- How do missing values and duplicate rows change the reported numbers?
+- What should managers do first, and which metric should they track?
 
-Full list: [01_project_scope/business_questions/business_questions.md](01_project_scope/business_questions/business_questions.md)
+Full list: [business_questions.md](01_project_scope/business_questions/business_questions.md)
 
 ## Data
 
-The repo has two simulated datasets. Read them separately:
+| Item | Detail |
+|---|---|
+| Scope | 4 branches (Hanoi, Hai Phong, Quang Ninh, Bac Ninh), 3 segments, 5 products |
+| Period | 01/2025 – 06/2026, monthly |
+| Tables | 3 facts (`fact_performance` 505 rows, `fact_incentive`, `fact_policy_check`) + 4 dimensions |
+| Planted errors | 1 duplicate row, 2 rows with missing actual revenue |
+| Generator | [`02_data/north_provinces/generate_north_sim.py`](02_data/north_provinces/generate_north_sim.py) |
 
-| Dataset | Scope | Purpose |
-|---|---|---|
-| **General** | 6 branches, 3 segments, 5 products; 01/2025 – 06/2026 | Full business story: variance, KPIs, incentives, data quality |
-| **North** | 4 branches in Hanoi, Hai Phong, Quang Ninh, Bac Ninh; 01/2025 – 06/2026 | Province-level dashboard with local features and its own findings |
-
-- General data: `02_data/scripts/generate_simulated_data.py`
-- North data: `02_data/north_provinces/generate_north_sim.py`
-
-**Units:** loans and deposits in billion VND; revenue and incentives in million VND. Reporting period is monthly. Total achievement rate = total actual ÷ total plan (not the average of row-level rates).
+**Units:** balances in billion VND; revenue and incentives in million VND. Achievement rate = total actual ÷ total plan (not the average of row-level rates).
 
 ## Approach
 
-1. Define management questions and shared KPI definitions.
-2. Organize data into facts and dimensions. Check keys, missing values, and consistency between tables.
-3. Use SQL to build plan vs. actual, check policy limits, and create analysis metrics.
-4. Analyze variance by month, branch, segment, and product. Load the results into Power BI.
-5. Turn findings into recommendations with tracking metrics, and write down all assumptions and data limits.
+1. Define management questions and shared KPI definitions ([KPI dictionary](01_project_scope/kpi_dictionary/kpi_dictionary.md)).
+2. Load the CSV files into PostgreSQL (schema `north`) with keys and constraints.
+3. Run data quality checks: duplicates, missing values, orphan keys, and reconciliation between summary and detail tables.
+4. Build a clean view (`v_perf_clean`): drop the duplicate row, flag (not delete) rows with missing revenue, so the real plan numbers are kept.
+5. Analyze variance by month, branch, segment, and product with SQL views.
+6. Show the results in Power BI, connected to PostgreSQL.
 
-**KPI thresholds:** on track ≥ 100%, warning 95% – <100%, needs attention < 95%. The 30% unsecured lending limit, 3.5% commission cap, 60/40 KPI weights, and the incentive formula are example assumptions, not real policy. See the [KPI dictionary](01_project_scope/kpi_dictionary/kpi_dictionary.md) and [assumptions](08_documentation/assumptions.md).
+**KPI thresholds:** on track ≥ 100%, warning 95% – <100%, needs attention < 95%. The 30% unsecured lending limit, 3.5% commission cap, 60/40 KPI weights, and incentive formula are example assumptions, not real policy.
 
 ## Key Findings
 
-**General dataset**
+- **Hai Phong – SME has the largest revenue gap:** about **-1.47 billion VND** over 18 months, more than 5× the gap of Hanoi – Retail (about -265 million). It tracked the plan in 2025, then both SME products fell about 9% short from 2026. The driver is fewer new customers, not price or product mix.
+- **The KPI scheme rewards policy breaches.** Bac Ninh went over the unsecured lending limit in Nov and Dec 2025. Those were its two best KPI months (average 104.97 vs. 100.41 in other months), with about 43% more incentive. If breach months earned no incentive, Bac Ninh would drop from rank 1 to rank 3.
+- **One duplicate row hides a 233-billion error.** The duplicate inflates Hai Phong's actual balance for 07/2025 by about 12%, but the achievement rate moves only 0.08 points. The ratio looks fine while the absolute number sent to management is wrong.
+- **One missing value changes the conclusion.** If rows with missing revenue are not handled, Hanoi – Retail looks like the weakest pair instead of Hai Phong – SME.
+- **Reconciliation catches both error types.** Recomputing achievement rates from detail data and comparing them with the incentive table flags 3 branch-months: the duplicate and the 2 missing values.
 
-- **The total looks fine, but branch-segment level does not.** Hue branch – SME has the largest gap: about **-7,328 million VND** in revenue. The main driver is a low number of new customers.
-- **Incentives are not linked to compliance.** Can Tho branch broke the unsecured lending limit in the last 4 months of 2025, but still hit its KPI in some of those months.
-- **Campaign effect vs. base growth.** Da Nang branch – credit cards beat the plan in Q4/2025. The next plan should separate normal growth from the campaign effect.
-- **Data quality matters.** Missing and duplicate rows were planted on purpose to show how DQ checks change the reported numbers.
+## How to Run
 
-**North dataset** (from the dashboard below)
+Requirements: PostgreSQL (tested on 17), Power BI Desktop.
 
-- Hai Phong is the weakest branch: 97.5% of loan plan and 97.8% of revenue plan.
-- Bac Ninh had 2 months over the unsecured lending limit, but still has the highest KPI score (100.9). This is the same incentive issue as above.
+```bash
+# From the repo root: create database bank_kpi first, then build tables, data, and views
+psql -U postgres -d bank_kpi -f 03_sql/north/run_all.sql
+```
 
-Details: [variance analysis](04_analysis/variance_drivers/variance_analysis.md) · [recommendations](06_recommendations/recommendations.md) · [North dashboard spec](05_dashboard/powerbi/dashboard_spec_north.md)
+Then open `05_dashboard/powerbi/DashboardMienBac.pbip` and refresh. The model connects to `localhost`, database `bank_kpi`, schema `north`.
+
+## SQL Scripts
+
+All in [`03_sql/north/`](03_sql/north/). `run_all.sql` rebuilds everything the dashboard needs.
+
+| Script | Purpose |
+|---|---|
+| `00_setup` | Tables, keys, CSV load |
+| `01` – `03` | Data quality: duplicates, missing values, orphan keys |
+| `04_dq_clean_view` | Clean view used by all later queries |
+| `05` – `08` | Monthly revenue, branch × month heatmap, quarterly report, variance ranking |
+| `09` – `11` | Deep dives: Hai Phong – SME driver, Quang Ninh card seasonality, month when variance starts |
+| `12` – `13` | Policy breaches, and whether the KPI rewards them |
+| `14` | Reconciliation: incentive table vs. detail data |
+| `15` | Branch KPI ranking |
 
 ## Dashboard
 
-4 pages, built on the North dataset. All numbers are simulated.
-
-> Dashboard labels are in Vietnamese, because the target users are Vietnamese bank managers.
+4 pages. Labels are in Vietnamese because the target users are Vietnamese bank managers. All numbers are simulated.
 
 ### 1. Business Performance
 
 KPI summary, actual vs. plan trends, and results by branch.
 
-<img src="05_dashboard/exports/screenshots/01-business-performance.png" alt="Business performance dashboard: loan balance, revenue, monthly trends, and results by branch" width="100%">
+<img src="05_dashboard/exports/screenshots/01-business-performance.png" alt="Business performance dashboard: balance, revenue, monthly trends, and results by branch" width="100%">
 
 ### 2. Plan & Variance
 
@@ -97,45 +110,36 @@ Missing or duplicate records to check before analysis.
 
 <img src="05_dashboard/exports/screenshots/04-data-quality.png" alt="Data quality page: missing rows, duplicate keys, and detail table" width="100%">
 
+Design spec: [dashboard_spec_north.md](05_dashboard/powerbi/dashboard_spec_north.md)
+
+## Known Limitations and Next Steps
+
+- **Balance mixes deposits and loans.** The balance measures in Power BI sum both product groups. They should be split, because deposits and loans can offset each other and make a branch look on plan.
+- **The dashboard reads raw tables.** The SQL findings above use the clean view. The dashboard still reads `fact_performance` directly, so page 2 counts the duplicate row and treats missing revenue as 0. Next step: point the model to the clean views.
+- **No daily data, cost of funds, or credit risk.** Results stop at balance and revenue. Trends are monthly only.
+
 ## Project Structure
 
 ```
 bank-business-performance-dashboard/
-├── 01_project_scope/
-│   ├── business_questions/   # Management questions
-│   └── kpi_dictionary/       # KPI definitions and thresholds
+├── 01_project_scope/         # Business questions, KPI dictionary
 ├── 02_data/
-│   ├── raw_simulated/        # General dataset (facts)
-│   ├── reference/            # General dataset (dimensions)
-│   ├── north_provinces/      # North dataset + generator script
-│   └── scripts/              # General dataset generator
+│   └── north_provinces/      # CSV data + generator script
 ├── 03_sql/
-│   ├── queries/              # Plan vs. actual, policy compliance, incentive KPI
-│   ├── data_quality_checks/  # DQ checks (general dataset)
-│   └── north/                # 15 step-by-step queries for the North dataset
-├── 04_analysis/
-│   ├── variance_drivers/     # Variance analysis by branch and segment
-│   └── forecast/             # Balance trend forecast for H2/2026
+│   └── north/                # PostgreSQL scripts (see table above)
 ├── 05_dashboard/
-│   ├── powerbi/              # PBIP project, TMDL semantic model, dashboard specs
+│   ├── powerbi/              # DashboardMienBac.pbip, semantic model BankKPINorth, spec
 │   └── exports/screenshots/  # Dashboard images
-├── 06_recommendations/       # Actions for managers
-├── 07_presentation/          # Presentation outline
-├── 08_documentation/         # Assumptions and limits
-└── archive/                  # Personal working notes
 ```
 
-## Where to Start
+<details>
+<summary>Earlier version (general dataset)</summary>
 
-| If you want to... | Go to |
-|---|---|
-| Understand the problem | `01_project_scope/` |
-| Check the data logic | `02_data/`, then `03_sql/` (DQ checks in `03_sql/data_quality_checks/`) |
-| See the results | `04_analysis/variance_drivers/` and `06_recommendations/` |
-| See the report design | `05_dashboard/powerbi/dashboard_spec.md` (general) or `dashboard_spec_north.md` (North) |
+The first version of this project used a broader simulated dataset (6 branches across Vietnam). Its files are kept for reference but are not used by the dashboard:
+`02_data/raw_simulated/`, `02_data/reference/`, `02_data/scripts/`, `03_sql/queries/`, `03_sql/data_quality_checks/`, `04_analysis/`, `06_recommendations/`, `07_presentation/`, `05_dashboard/powerbi/BankKPI.SemanticModel/`, `05_dashboard/powerbi/dashboard_spec.md`, `08_documentation/`.
 
-> Detailed documents are currently in Vietnamese.
+</details>
 
 ## Data & Privacy
 
-This is an independent practice project. It uses only simulated data. No customer data, internal bank data, logins, or secrets are stored here. KPI formulas, policy limits, forecasts, and recommendations are only examples of the method, not advice for any real organization.
+This is an independent practice project. It uses only simulated data. No customer data, internal bank data, logins, or secrets are stored here. KPI formulas, policy limits, and recommendations are examples of the method, not advice for any real organization.

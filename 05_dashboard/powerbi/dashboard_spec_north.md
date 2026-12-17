@@ -1,10 +1,10 @@
 # Đặc tả dashboard Power BI - miền Bắc
 
-Semantic model: `BankKPINorth` (thư mục `05_dashboard\powerbi\BankKPINorth.SemanticModel`). Dữ liệu: `02_data\north_provinces`, 4 chi nhánh, tháng 1/2025 đến tháng 6/2026. Toàn bộ là dữ liệu mô phỏng.
+Semantic model: `BankKPINorth` (thư mục `05_dashboard\powerbi\BankKPINorth.SemanticModel`). Dữ liệu: PostgreSQL, database `bank_kpi`, schema `north`; 4 chi nhánh, tháng 1/2025 đến tháng 6/2026. Toàn bộ là dữ liệu mô phỏng.
 
 ## Cách mở và phạm vi dữ liệu
 
-Mở `DashboardMienBac.pbip` trong Power BI Desktop. Báo cáo dùng model TMDL `BankKPINorth` và 7 CSV trong `02_data/north_provinces`. Mô hình có 8 quan hệ dạng sao, lọc một chiều từ dimension sang fact.
+Trước khi mở báo cáo, dựng database bằng `03_sql/north/run_all.sql` (nạp 7 CSV trong `02_data/north_provinces` vào schema `north`). Sau đó mở `DashboardMienBac.pbip` trong Power BI Desktop và refresh. Model TMDL `BankKPINorth` đọc 7 bảng qua `PostgreSQL.Database("localhost", "bank_kpi")`. Mô hình có 8 quan hệ dạng sao, lọc một chiều từ dimension sang fact.
 
 Layout dùng chung gồm rail trái cho thương hiệu mô phỏng và bộ lọc Năm / Tỉnh-thành / Chi nhánh, tiêu đề trang, thẻ KPI và vùng biểu đồ/bảng. Theme `Executive Red` dùng đỏ làm màu nhấn, phối xanh đậm và màu cảnh báo; đây là portfolio mô phỏng, không phải báo cáo chính thức của ngân hàng nào.
 
@@ -28,15 +28,13 @@ Chạy lệnh không có `--apply` chỉ kiểm tra kế hoạch thay đổi. Sa
 
 Dữ liệu mô phỏng theo tháng, từ 01/2025 đến 06/2026, gồm 4 chi nhánh, phân khúc và sản phẩm. Vì chưa có dữ liệu ngày, đường xu hướng biểu diễn theo tháng; không diễn giải thành biến động ngày/ngày.
 
-Các truy vấn Power Query hiện trỏ tới thư mục dữ liệu trong workspace này. Khi chuyển project sang máy hoặc thư mục khác, cập nhật đường dẫn `File.Contents` trong các partition trước khi refresh.
+Khi chuyển project sang máy khác, cập nhật server và tên database trong `PostgreSQL.Database(...)` của các partition nếu khác `localhost` / `bank_kpi`.
 
 ## Quy trình xem trước
 
 - **Local:** mở PBIP trong Power BI Desktop. Nếu chỉnh PBIR bên ngoài Desktop, lưu thay đổi trong Desktop trước và chọn **Apply external changes** khi được hỏi. Theme trong `StaticResources/RegisteredResources` cần được nạp lại khi khởi động Desktop.
 - **Review cùng người khác:** xuất báo cáo thành PDF từ Power BI Desktop, đặt bản xuất trong `05_dashboard/exports`, rồi kiểm tra đủ 4 trang trước khi trình bày.
 - **Preview qua browser:** có thể dùng URL báo cáo trong Power BI Service nếu báo cáo được publish vào workspace riêng tư và phiên browser đã đăng nhập. Không dùng **Publish to web** cho project.
-
-Trong môi trường hiện tại, Power BI Desktop local không được công cụ phát hiện. Vì vậy không thể chụp trực tiếp canvas PBIP; ảnh PDF hoặc ảnh chụp từ Desktop là đầu vào preview khả thi, còn browser preview cần báo cáo trên Service.
 
 ## Measure có sẵn
 
@@ -62,7 +60,7 @@ Ma trận (Matrix): hàng là dim_branch[branch_name], cột là dim_segment[seg
 
 Bảng (Table): dim_segment[segment_name], dim_product[product_name], Tỷ lệ HT dư nợ, Tỷ lệ HT doanh thu, Chênh lệch doanh thu. Dùng để drill xuống sản phẩm.
 
-Ghi chú: Tỷ lệ HT doanh thu tháng 2/2025 của CN Quảng Ninh có thể lệch do dòng thiếu doanh thu. Trang 4 giúp xác định dòng đó.
+Ghi chú: model đang đọc bảng gốc, nên 2 dòng thiếu doanh thu (CN Hà Nội 2025-03 và 2025-12) vẫn được cộng kế hoạch nhưng thực tế tính bằng 0. Vì vậy ô Hà Nội x Cá nhân hiện hụt nhiều nhất, trong khi số đã làm sạch (`03_sql/north/08_variance_ranking.sql`) cho thấy Hải Phòng x SME mới là cặp hụt nhiều nhất. Trang 4 liệt kê 2 dòng này. Bước tiếp theo: trỏ model sang view sạch.
 
 ## Trang 3: Chính sách và incentive
 
