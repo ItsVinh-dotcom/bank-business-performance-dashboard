@@ -1,6 +1,6 @@
 # Power BI Dashboard Spec - North
 
-Semantic model: `BankKPINorth` (folder `05_dashboard\powerbi\BankKPINorth.SemanticModel`). Data: PostgreSQL, database `bank_kpi`, schema `north`; 4 branches, 01/2025 to 06/2026. All data is simulated.
+Semantic model: `BankKPINorth` (folder `04_dashboard\powerbi\BankKPINorth.SemanticModel`). Data: PostgreSQL, database `bank_kpi`, schema `north`; 4 branches, 01/2025 to 06/2026. All data is simulated.
 
 > Measure names and dashboard labels are in Vietnamese, because the target users are Vietnamese bank managers. This spec gives each measure name as it appears in the model, with an English meaning.
 
@@ -18,12 +18,12 @@ The shared layout has a left rail for the simulated brand and the Year / Provinc
 - **KPI cards:** same height, white background, clear border, and even padding; the value is the focus, labels short enough not to be cut off. At most 5–6 cards per row.
 - **Charts and tables:** 2-column grid where it fits; each chart has its own title and clear units; plan/actual series keep the same colors throughout; tables have short column names, widths that fit the content, and no horizontal scrolling on executive pages.
 - **Meaning and integrity:** balance is a month-end snapshot; revenue is a flow/cumulative value; every page states that data is simulated and shows units. Do not create daily trends from monthly data.
-- **Preview before sign-off:** check all 4 pages at Fit to page for cut-off text, overlapping visuals, horizontal scrollbars, color contrast, and synced filters; save a PDF preview in `05_dashboard/exports` when a review is needed.
+- **Preview before sign-off:** check all 4 pages at Fit to page for cut-off text, overlapping visuals, horizontal scrollbars, color contrast, and synced filters; save a PDF preview in `04_dashboard/exports` when a review is needed.
 
 To re-apply the layout without deleting existing queries or pages, close Power BI Desktop and run:
 
 ```powershell
-python 05_dashboard/powerbi/apply_executive_layout.py --apply
+python 04_dashboard/powerbi/apply_executive_layout.py --apply
 ```
 
 Running the command without `--apply` only shows the planned changes. Then reopen `DashboardMienBac.pbip` and refresh the data.
@@ -35,7 +35,7 @@ When moving the project to another machine, update the server and database name 
 ## Preview Process
 
 - **Local:** open the PBIP in Power BI Desktop. If PBIR files are edited outside Desktop, save changes in Desktop first and choose **Apply external changes** when asked. The theme in `StaticResources/RegisteredResources` must be reloaded when Desktop starts.
-- **Review with others:** export the report to PDF from Power BI Desktop, save it in `05_dashboard/exports`, and check all 4 pages before presenting.
+- **Review with others:** export the report to PDF from Power BI Desktop, save it in `04_dashboard/exports`, and check all 4 pages before presenting.
 - **Browser preview:** use the report URL in Power BI Service if the report is published to a private workspace and the browser session is signed in. Do not use **Publish to web** for this project.
 
 ## Available Measures

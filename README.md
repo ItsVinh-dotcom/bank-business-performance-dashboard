@@ -65,7 +65,7 @@ Requirements: PostgreSQL (tested on 17), Power BI Desktop.
 psql -U postgres -d bank_kpi -f 03_sql/north/run_all.sql
 ```
 
-Then open `05_dashboard/powerbi/DashboardMienBac.pbip` and refresh. The model connects to `localhost`, database `bank_kpi`, schema `north`.
+Then open `04_dashboard/powerbi/DashboardMienBac.pbip` and refresh. The model connects to `localhost`, database `bank_kpi`, schema `north`.
 
 ## SQL Scripts
 
@@ -90,27 +90,27 @@ All in [`03_sql/north/`](03_sql/north/). `run_all.sql` rebuilds everything the d
 
 KPI summary, actual vs. plan trends, and results by branch.
 
-<img src="05_dashboard/exports/screenshots/01-business-performance.png" alt="Business performance dashboard: balance, revenue, monthly trends, and results by branch" width="100%">
+<img src="04_dashboard/exports/screenshots/01-business-performance.png" alt="Business performance dashboard: balance, revenue, monthly trends, and results by branch" width="100%">
 
 ### 2. Plan & Variance
 
 Where the plan gap is, by branch, segment, and product.
 
-<img src="05_dashboard/exports/screenshots/02-plan-and-variance.png" alt="Plan vs. actual revenue and variance by branch and segment" width="100%">
+<img src="04_dashboard/exports/screenshots/02-plan-and-variance.png" alt="Plan vs. actual revenue and variance by branch and segment" width="100%">
 
 ### 3. Compliance & Incentives
 
 KPI results and incentive pool, shown next to policy limits.
 
-<img src="05_dashboard/exports/screenshots/03-compliance-and-incentives.png" alt="Unsecured lending ratio, months over the limit, and incentive pool by branch" width="100%">
+<img src="04_dashboard/exports/screenshots/03-compliance-and-incentives.png" alt="Unsecured lending ratio, months over the limit, and incentive pool by branch" width="100%">
 
 ### 4. Data Quality
 
 Missing or duplicate records to check before analysis.
 
-<img src="05_dashboard/exports/screenshots/04-data-quality.png" alt="Data quality page: missing rows, duplicate keys, and detail table" width="100%">
+<img src="04_dashboard/exports/screenshots/04-data-quality.png" alt="Data quality page: missing rows, duplicate keys, and detail table" width="100%">
 
-Design spec: [dashboard_spec_north.md](05_dashboard/powerbi/dashboard_spec_north.md)
+Design spec: [dashboard_spec_north.md](04_dashboard/powerbi/dashboard_spec_north.md)
 
 ## Known Limitations and Next Steps
 
@@ -127,7 +127,7 @@ bank-business-performance-dashboard/
 │   └── north_provinces/      # CSV data + generator script
 ├── 03_sql/
 │   └── north/                # PostgreSQL scripts (see table above)
-└── 05_dashboard/
+└── 04_dashboard/
     ├── powerbi/              # DashboardMienBac.pbip, semantic model BankKPINorth, spec
     └── exports/screenshots/  # Dashboard images
 ```
