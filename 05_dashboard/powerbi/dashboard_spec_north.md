@@ -87,7 +87,7 @@ Card row: `Số dòng thiếu doanh thu`, `Số dòng trùng khóa`. Expected: 2
 
 Table "Các dòng dữ liệu cần kiểm tra" (rows to check): month, branch_id, segment_id, product_id, plus two measures `Vấn đề dữ liệu` (labels "Thiếu doanh thu" = missing revenue / "Trùng khóa" = duplicate key) and `Doanh thu dòng lỗi` (revenue of the error row). Both measures return blank for valid rows, so the table shows only error rows (expected 3 rows: 2 missing, 1 duplicate). Turn off the total row.
 
-Card "Quy tắc kiểm tra" (check rules) at the bottom: defines DQ01 and DQ02 and how missing and duplicate rows are handled. These rules are documented in `08_documentation`.
+Card "Quy tắc kiểm tra" (check rules) at the bottom: defines DQ01 and DQ02 and how missing and duplicate rows are handled. These rules are defined in section 4 of the [KPI dictionary](../../01_project_scope/kpi_dictionary/kpi_dictionary.md#4-data-quality-checks).
 
 ## Checks Before Presenting
 
