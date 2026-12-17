@@ -161,6 +161,36 @@
         {
           "properties": {}
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "173.61336181778373D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_policy_check.Số tháng vi phạm hạn mức không TSBĐ"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "142.2634231490367D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_incentive.Điểm KPI trung bình"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
