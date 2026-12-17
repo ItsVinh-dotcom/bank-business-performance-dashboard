@@ -1,89 +1,98 @@
-# Đặc tả dashboard Power BI - miền Bắc
+# Power BI Dashboard Spec - North
 
-Semantic model: `BankKPINorth` (thư mục `05_dashboard\powerbi\BankKPINorth.SemanticModel`). Dữ liệu: PostgreSQL, database `bank_kpi`, schema `north`; 4 chi nhánh, tháng 1/2025 đến tháng 6/2026. Toàn bộ là dữ liệu mô phỏng.
+Semantic model: `BankKPINorth` (folder `05_dashboard\powerbi\BankKPINorth.SemanticModel`). Data: PostgreSQL, database `bank_kpi`, schema `north`; 4 branches, 01/2025 to 06/2026. All data is simulated.
 
-## Cách mở và phạm vi dữ liệu
+> Measure names and dashboard labels are in Vietnamese, because the target users are Vietnamese bank managers. This spec gives each measure name as it appears in the model, with an English meaning.
 
-Trước khi mở báo cáo, dựng database bằng `03_sql/north/run_all.sql` (nạp 7 CSV trong `02_data/north_provinces` vào schema `north`). Sau đó mở `DashboardMienBac.pbip` trong Power BI Desktop và refresh. Model TMDL `BankKPINorth` đọc 7 bảng qua `PostgreSQL.Database("localhost", "bank_kpi")`. Mô hình có 8 quan hệ dạng sao, lọc một chiều từ dimension sang fact.
+## How to Open and Data Scope
 
-Layout dùng chung gồm rail trái cho thương hiệu mô phỏng và bộ lọc Năm / Tỉnh-thành / Chi nhánh, tiêu đề trang, thẻ KPI và vùng biểu đồ/bảng. Theme `Executive Red` dùng đỏ làm màu nhấn, phối xanh đậm và màu cảnh báo; đây là portfolio mô phỏng, không phải báo cáo chính thức của ngân hàng nào.
+Before opening the report, build the database with `03_sql/north/run_all.sql` (loads the 7 CSV files in `02_data/north_provinces` into schema `north`). Then open `DashboardMienBac.pbip` in Power BI Desktop and refresh. The TMDL model `BankKPINorth` reads the 7 tables through `PostgreSQL.Database("localhost", "bank_kpi")`. The model has 8 star-schema relationships, filtering one way from dimension to fact.
 
-## Quy chuẩn trình bày
+The shared layout has a left rail for the simulated brand and the Year / Province / Branch filters, a page title, KPI cards, and a chart/table area. The `Executive Red` theme uses red as the accent color, with dark blue and warning colors. This is a simulated portfolio project, not an official report of any bank.
 
-- **Khung trang:** canvas 16:9 sáng; rail trái cố định cho thương hiệu mô phỏng, bộ lọc dạng dropdown và ghi chú dữ liệu; nội dung bên phải có tiêu đề/phụ đề, KPI trước, xu hướng ở giữa, bảng chi tiết phía dưới.
-- **Màu:** đỏ `#A30E33` cho nhận diện và nhấn trọng tâm; xanh đậm `#173F5F` cho chuỗi so sánh/kết quả; xanh ngọc cho trạng thái tốt; vàng hổ phách cho cảnh báo. Không phủ đỏ lên toàn nền và không dùng màu nhạt cho chữ nhỏ.
-- **Typography:** dùng Segoe UI/Segoe UI Semibold để hiển thị tiếng Việt; sentence case nhất quán; tiêu đề chart/bảng viết bằng tiếng Việt nghiệp vụ, không để Power BI tự sinh nhãn tiếng Anh như “by branch_name”. Chỉ giữ YTD/YoY khi có giải thích ngay trong nhãn hoặc tooltip.
-- **KPI:** các thẻ cùng chiều cao, có nền trắng, viền rõ và khoảng đệm ổn định; giá trị là trọng tâm, nhãn đủ ngắn để không bị cắt. Ưu tiên tối đa 5–6 thẻ trên một hàng.
-- **Chart và bảng:** chia lưới 2 cột khi phù hợp; chart có tiêu đề riêng, đơn vị rõ, chuỗi kế hoạch/thực tế nhất quán màu; bảng có tên cột ngắn, chiều rộng vừa nội dung và tránh cuộn ngang trên trang điều hành.
-- **Ngữ nghĩa và tính liêm chính:** số dư là snapshot cuối kỳ; doanh thu là phát sinh/lũy kế; mọi trang ghi dữ liệu mô phỏng và đơn vị. Không tạo xu hướng ngày từ dữ liệu tháng.
-- **Preview trước khi chốt:** kiểm tra đủ 4 trang ở Fit to page, rà chữ bị cắt, visual chồng lấn, scrollbar ngang, màu tương phản và bộ lọc đồng bộ; lưu PDF preview vào `05_dashboard/exports` khi cần review.
+## Design Standards
 
-Để áp dụng lại layout mà không xóa truy vấn hay trang hiện có, đóng Power BI Desktop rồi chạy:
+- **Page frame:** light 16:9 canvas; fixed left rail for the simulated brand, dropdown filters, and data notes; content on the right with title/subtitle, KPIs first, trends in the middle, detail table at the bottom.
+- **Colors:** red `#A30E33` for identity and key highlights; dark blue `#173F5F` for comparison/result series; teal for good status; amber for warnings. No full red backgrounds, and no light colors for small text.
+- **Typography:** Segoe UI / Segoe UI Semibold to display Vietnamese; consistent sentence case; chart and table titles in business Vietnamese, never Power BI's auto-generated English labels such as "by branch_name". Keep YTD/YoY only when the label or tooltip explains it.
+- **KPI cards:** same height, white background, clear border, and even padding; the value is the focus, labels short enough not to be cut off. At most 5–6 cards per row.
+- **Charts and tables:** 2-column grid where it fits; each chart has its own title and clear units; plan/actual series keep the same colors throughout; tables have short column names, widths that fit the content, and no horizontal scrolling on executive pages.
+- **Meaning and integrity:** balance is a month-end snapshot; revenue is a flow/cumulative value; every page states that data is simulated and shows units. Do not create daily trends from monthly data.
+- **Preview before sign-off:** check all 4 pages at Fit to page for cut-off text, overlapping visuals, horizontal scrollbars, color contrast, and synced filters; save a PDF preview in `05_dashboard/exports` when a review is needed.
+
+To re-apply the layout without deleting existing queries or pages, close Power BI Desktop and run:
 
 ```powershell
 python 05_dashboard/powerbi/apply_executive_layout.py --apply
 ```
 
-Chạy lệnh không có `--apply` chỉ kiểm tra kế hoạch thay đổi. Sau đó mở lại `DashboardMienBac.pbip` và refresh dữ liệu.
+Running the command without `--apply` only shows the planned changes. Then reopen `DashboardMienBac.pbip` and refresh the data.
 
-Dữ liệu mô phỏng theo tháng, từ 01/2025 đến 06/2026, gồm 4 chi nhánh, phân khúc và sản phẩm. Vì chưa có dữ liệu ngày, đường xu hướng biểu diễn theo tháng; không diễn giải thành biến động ngày/ngày.
+The simulated data is monthly, from 01/2025 to 06/2026, covering 4 branches, segments, and products. Since there is no daily data, trend lines are monthly; do not read them as day-to-day changes.
 
-Khi chuyển project sang máy khác, cập nhật server và tên database trong `PostgreSQL.Database(...)` của các partition nếu khác `localhost` / `bank_kpi`.
+When moving the project to another machine, update the server and database name in each partition's `PostgreSQL.Database(...)` if they differ from `localhost` / `bank_kpi`.
 
-## Quy trình xem trước
+## Preview Process
 
-- **Local:** mở PBIP trong Power BI Desktop. Nếu chỉnh PBIR bên ngoài Desktop, lưu thay đổi trong Desktop trước và chọn **Apply external changes** khi được hỏi. Theme trong `StaticResources/RegisteredResources` cần được nạp lại khi khởi động Desktop.
-- **Review cùng người khác:** xuất báo cáo thành PDF từ Power BI Desktop, đặt bản xuất trong `05_dashboard/exports`, rồi kiểm tra đủ 4 trang trước khi trình bày.
-- **Preview qua browser:** có thể dùng URL báo cáo trong Power BI Service nếu báo cáo được publish vào workspace riêng tư và phiên browser đã đăng nhập. Không dùng **Publish to web** cho project.
+- **Local:** open the PBIP in Power BI Desktop. If PBIR files are edited outside Desktop, save changes in Desktop first and choose **Apply external changes** when asked. The theme in `StaticResources/RegisteredResources` must be reloaded when Desktop starts.
+- **Review with others:** export the report to PDF from Power BI Desktop, save it in `05_dashboard/exports`, and check all 4 pages before presenting.
+- **Browser preview:** use the report URL in Power BI Service if the report is published to a private workspace and the browser session is signed in. Do not use **Publish to web** for this project.
 
-## Measure có sẵn
+## Available Measures
 
-Kế hoạch vs thực tế: Dư nợ kế hoạch, Dư nợ thực tế, Tỷ lệ HT dư nợ, Chênh lệch dư nợ, Doanh thu kế hoạch, Doanh thu thực tế, Tỷ lệ HT doanh thu, Chênh lệch doanh thu, KH mới kế hoạch, KH mới thực tế, Tỷ lệ HT khách hàng mới.
+| Group | Measure (as in model) | Meaning |
+|---|---|---|
+| Plan vs. actual | `Dư nợ kế hoạch`, `Dư nợ thực tế` | Planned / actual balance |
+| | `Tỷ lệ HT dư nợ`, `Chênh lệch dư nợ` | Balance achievement rate / balance variance |
+| | `Doanh thu kế hoạch`, `Doanh thu thực tế` | Planned / actual revenue |
+| | `Tỷ lệ HT doanh thu`, `Chênh lệch doanh thu` | Revenue achievement rate / revenue variance |
+| | `KH mới kế hoạch`, `KH mới thực tế`, `Tỷ lệ HT khách hàng mới` | Planned / actual new customers, new customer achievement rate |
+| Policy and incentives | `Số tháng vi phạm hạn mức không TSBĐ` | Months over the unsecured lending limit |
+| | `Điểm KPI trung bình`, `Tỷ lệ tháng đạt KPI` | Average KPI score, share of months meeting KPI |
+| | `Quỹ incentive`, `Quỹ có điều kiện tuân thủ` | Incentive pool, compliance-conditioned pool |
+| Data quality | `Số dòng thiếu doanh thu` | Rows with missing revenue (target 0) |
+| | `Số dòng trùng khóa` | Rows with duplicate keys (target 0) |
 
-Chính sách và incentive: Số tháng vi phạm hạn mức không TSBĐ, Điểm KPI trung bình, Tỷ lệ tháng đạt KPI, Quỹ incentive, Quỹ có điều kiện tuân thủ.
+## Page 1: North Executive Summary
 
-Chất lượng dữ liệu: Số dòng thiếu doanh thu (mục tiêu 0), Số dòng trùng khóa (mục tiêu 0).
+Summary page for regional and branch directors. The left rail has Year, Province, and Branch filters; select a branch in the table to drill down. With no filter, the latest year with data is the default.
 
-## Trang 1: Điều hành miền Bắc
+Five cards at the top: month-end balance, balance growth year-to-date, balance growth year-over-year, cumulative revenue, and revenue growth year-over-year. Two line charts show planned/actual balance and planned/actual revenue by month, separately. The branch table focuses on month-end balance achievement, balance growth quarter-to-date, cumulative revenue achievement, revenue growth year-over-year, KPI score, and months over the limit.
 
-Trang tóm tắt dành cho giám đốc vùng/chi nhánh. Rail trái có bộ lọc năm, tỉnh-thành và chi nhánh; chọn chi nhánh trong bảng để đi sâu. Năm mới nhất có dữ liệu là mặc định khi không lọc.
+Conventions: balance is the value at the reporting month, compared with January, the first month of the quarter, and the same month last year; revenue is a flow, compared year-to-date against plan and the same period last year. If 2025 is selected, year-over-year growth is blank because there is no 2024 data.
 
-Năm thẻ đầu trang: dư nợ cuối kỳ, tăng trưởng dư nợ từ đầu năm, tăng trưởng dư nợ so cùng kỳ, doanh thu lũy kế và tăng trưởng doanh thu so cùng kỳ. Hai biểu đồ đường tách riêng dư nợ kế hoạch/thực tế và doanh thu kế hoạch/thực tế theo tháng. Bảng chi nhánh tập trung vào tỷ lệ hoàn thành dư nợ cuối kỳ, tăng trưởng dư nợ từ đầu quý, tỷ lệ hoàn thành doanh thu lũy kế, tăng trưởng doanh thu so cùng kỳ, điểm KPI và số tháng vi phạm hạn mức.
+## Page 2: Plan vs. Actual
 
-Quy ước: dư nợ là số dư tại tháng báo cáo, so sánh với tháng 1, tháng đầu quý và cùng tháng năm trước; doanh thu là dòng phát sinh, so sánh lũy kế từ đầu năm với kế hoạch và cùng kỳ năm trước. Nếu chọn năm 2025, tăng trưởng cùng kỳ sẽ trống do không có dữ liệu 2024.
+Clustered column chart: x-axis is dim_branch[branch_name], values are `Doanh thu kế hoạch` and `Doanh thu thực tế`.
 
-## Trang 2: Kế hoạch vs thực tế
+Matrix: rows are dim_branch[branch_name], columns are dim_segment[segment_name], value is `Chênh lệch doanh thu`. Conditional formatting: red for negative values. Expected: the Hai Phong × SME cell is clearly negative.
 
-Biểu đồ cột nhóm (Clustered column): trục x là dim_branch[branch_name], giá trị là Doanh thu kế hoạch và Doanh thu thực tế.
+Table: dim_segment[segment_name], dim_product[product_name], `Tỷ lệ HT dư nợ`, `Tỷ lệ HT doanh thu`, `Chênh lệch doanh thu`. Used to drill down to product.
 
-Ma trận (Matrix): hàng là dim_branch[branch_name], cột là dim_segment[segment_name], giá trị là Chênh lệch doanh thu. Đặt định dạng có điều kiện đỏ cho giá trị âm. Kỳ vọng: ô Hải Phòng x SME là âm rõ rệt.
+Note: the model reads the raw table, so the 2 rows with missing revenue (Hanoi branch, 2025-03 and 2025-12) still count toward plan but have actual revenue of 0. As a result, the Hanoi × Retail cell shows the largest shortfall, while the cleaned numbers (`03_sql/north/08_variance_ranking.sql`) show that Hai Phong × SME is the pair with the largest shortfall. Page 4 lists these 2 rows. Next step: point the model to the clean view.
 
-Bảng (Table): dim_segment[segment_name], dim_product[product_name], Tỷ lệ HT dư nợ, Tỷ lệ HT doanh thu, Chênh lệch doanh thu. Dùng để drill xuống sản phẩm.
+## Page 3: Policy and Incentives
 
-Ghi chú: model đang đọc bảng gốc, nên 2 dòng thiếu doanh thu (CN Hà Nội 2025-03 và 2025-12) vẫn được cộng kế hoạch nhưng thực tế tính bằng 0. Vì vậy ô Hà Nội x Cá nhân hiện hụt nhiều nhất, trong khi số đã làm sạch (`03_sql/north/08_variance_ranking.sql`) cho thấy Hải Phòng x SME mới là cặp hụt nhiều nhất. Trang 4 liệt kê 2 dòng này. Bước tiếp theo: trỏ model sang view sạch.
+Line chart: x-axis is dim_month[month], value is the average of fact_policy_check[unsecured_loan_ratio], legend is dim_branch[branch_name]. Add a reference line for the 30% limit (from fact_policy_check[unsecured_loan_limit]). Expected: Bac Ninh branch goes over the limit in November and December 2025.
 
-## Trang 3: Chính sách và incentive
+Matrix: rows are dim_branch[branch_name], columns are dim_month[quarter], value is `Số tháng vi phạm hạn mức không TSBĐ`. Red when greater than 0.
 
-Biểu đồ đường: trục x là dim_month[month], giá trị là trung bình fact_policy_check[unsecured_loan_ratio], legend là dim_branch[branch_name]. Thêm một đường tham chiếu cho hạn mức 30% (dùng fact_policy_check[unsecured_loan_limit]). Kỳ vọng: CN Bắc Ninh vượt hạn mức tháng 11 và 12/2025.
+Clustered column chart: x-axis is dim_branch[branch_name], values are `Quỹ incentive` and `Quỹ có điều kiện tuân thủ`. The gap between the two columns is the bonus affected by breaches, used to support the recommendation.
 
-Ma trận (Matrix): hàng là dim_branch[branch_name], cột là dim_month[quarter], giá trị là Số tháng vi phạm hạn mức không TSBĐ. Định dạng đỏ khi lớn hơn 0.
+Scatter chart: one point per branch. X-axis is `Tỷ lệ HT doanh thu`, y-axis is `Điểm KPI trung bình`, details is dim_branch[branch_name]. Used to discuss branches that meet KPI but breach policy.
 
-Biểu đồ cột nhóm: trục x là dim_branch[branch_name], giá trị là Quỹ incentive và Quỹ có điều kiện tuân thủ. Khoảng chênh lệch giữa hai cột là phần tiền thưởng bị ảnh hưởng bởi vi phạm, dùng cho lập luận đề xuất.
+## Page 4: Data Quality
 
-Biểu đồ phân tán (Scatter): mỗi chi nhánh là một điểm. Trục x là Tỷ lệ HT doanh thu, trục y là Điểm KPI trung bình, chi tiết là dim_branch[branch_name]. Dùng để thảo luận nhóm đạt KPI nhưng vi phạm chính sách.
+Card row: `Số dòng thiếu doanh thu`, `Số dòng trùng khóa`. Expected: 2 and 1.
 
-## Trang 4: Chất lượng dữ liệu
+Table "Các dòng dữ liệu cần kiểm tra" (rows to check): month, branch_id, segment_id, product_id, plus two measures `Vấn đề dữ liệu` (labels "Thiếu doanh thu" = missing revenue / "Trùng khóa" = duplicate key) and `Doanh thu dòng lỗi` (revenue of the error row). Both measures return blank for valid rows, so the table shows only error rows (expected 3 rows: 2 missing, 1 duplicate). Turn off the total row.
 
-Hàng thẻ: Số dòng thiếu doanh thu, Số dòng trùng khóa. Kỳ vọng: 2 và 1.
+Card "Quy tắc kiểm tra" (check rules) at the bottom: defines DQ01 and DQ02 and how missing and duplicate rows are handled. These rules are documented in `08_documentation`.
 
-Bảng "Các dòng dữ liệu cần kiểm tra" (Table): month, branch_id, segment_id, product_id cùng hai measure `Vấn đề dữ liệu` (nhãn "Thiếu doanh thu" / "Trùng khóa") và `Doanh thu dòng lỗi`. Hai measure trả về trống với dòng hợp lệ, nên bảng chỉ hiện dòng lỗi (kỳ vọng 3 dòng: 2 thiếu, 1 trùng). Tắt dòng tổng.
+## Checks Before Presenting
 
-Thẻ "Quy tắc kiểm tra" cuối trang: định nghĩa DQ01, DQ02 và cách xử lý dòng thiếu, dòng trùng. Đây là quy tắc đã ghi trong `08_documentation`.
+Total balance achievement is about 100.6%. Average KPI score is about 100. Months over the unsecured lending limit = 2 (Bac Ninh branch, November and December 2025). Rows with missing revenue = 2. Rows with duplicate keys = 1. If a number differs, check filters and relationships before trusting it.
 
-## Kiểm tra trước khi trình bày
+## Limitations and Next Steps
 
-Tỷ lệ HT dư nợ toàn công ty xấp xỉ 100,6%. Điểm KPI trung bình xấp xỉ 100. Số tháng vi phạm không TSBĐ bằng 2 (CN Bắc Ninh tháng 11 và 12/2025). Số dòng thiếu doanh thu bằng 2. Số dòng trùng khóa bằng 1. Nếu con số lệch, kiểm tra lại bộ lọc và quan hệ trước khi tin số.
-
-## Giới hạn và hướng mở rộng
-
-Dashboard hiện bao quát kế hoạch/thực tế theo chi nhánh, phân khúc, sản phẩm, KPI, incentive, tuân thủ và chất lượng dữ liệu. Dữ liệu hiện chưa có ngân sách chi tiết, số dư theo ngày, lợi nhuận theo khách hàng hay forecast ở cấp chi nhánh; không nên tự suy diễn các chỉ tiêu này. Nếu cần xu hướng ngày/ngày, cần bổ sung fact theo ngày có nhãn rõ là mô phỏng hoặc dùng dữ liệu công khai phù hợp.
+The dashboard currently covers plan vs. actual by branch, segment, and product, plus KPI, incentives, compliance, and data quality. The data does not yet include a detailed budget, daily balances, customer-level profit, or branch-level forecasts; do not infer these metrics. Daily trends would need a daily fact table clearly labeled as simulated, or suitable public data.
