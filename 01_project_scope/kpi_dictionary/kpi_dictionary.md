@@ -1,54 +1,54 @@
-# Từ điển KPI - Bank Business Performance & KPI Dashboard
+# KPI Dictionary - Bank Business Performance & KPI Dashboard
 
-Tài liệu này định nghĩa các chỉ tiêu dùng chung trong dự án. Mọi số liệu trong dự án là giả lập, kịch bản miền Bắc (4 chi nhánh, 01/2025–06/2026; xem `02_data/north_provinces/generate_north_sim.py`).
+This document defines the shared metrics used in the project. All data in the project is simulated, North scenario (4 branches, 01/2025–06/2026; see `02_data/north_provinces/generate_north_sim.py`).
 
-Quy ước chung: tiền tính theo tỷ VND (bn) cho dư nợ/huy động và triệu VND (mn) cho doanh thu và incentive. Kỳ báo cáo là tháng. Chiều phân tích gồm thời gian, chi nhánh, phân khúc khách hàng và nhóm sản phẩm.
+General conventions: balances (loans/deposits) are in billion VND (bn); revenue and incentives are in million VND (mn). The reporting period is monthly. Analysis dimensions are time, branch, customer segment, and product group.
 
-## 1. Nhóm chỉ tiêu kế hoạch và thực hiện
+## 1. Plan and Actual Metrics
 
-| Mã | Tên chỉ tiêu | Công thức | Nguồn | Ghi chú |
+| Code | Metric | Formula | Source | Notes |
 |---|---|---|---|---|
-| K01 | Dư nợ/huy động kế hoạch | `plan_balance_bn` | fact_performance | Kế hoạch năm chia theo tháng |
-| K02 | Dư nợ/huy động thực tế | `actual_balance_bn` | fact_performance | Số dư cuối tháng |
-| K03 | Tỷ lệ hoàn thành dư nợ (BAL_ACH) | `SUM(actual_balance_bn) / SUM(plan_balance_bn)` | fact_performance | Ngưỡng: ≥ 100% đạt, 95% đến dưới 100% cảnh báo, dưới 95% đỏ |
-| K04 | Doanh thu kế hoạch | `plan_revenue_mn` | fact_performance | Thu nhập lãi thuần và phí ước tính |
-| K05 | Doanh thu thực tế | `actual_revenue_mn` | fact_performance | Có thể thiếu giá trị, xem kiểm tra DQ |
-| K06 | Tỷ lệ hoàn thành doanh thu (REV_ACH) | `SUM(actual_revenue_mn) / SUM(plan_revenue_mn)` | fact_performance | Cùng ngưỡng với K03 |
-| K07 | Khách hàng mới kế hoạch/thực tế | `plan_new_customers`, `actual_new_customers` | fact_performance | Đơn vị: khách hàng |
-| K08 | Tỷ lệ hoàn thành khách hàng mới (NEW_ACH) | `SUM(actual_new_customers) / SUM(plan_new_customers)` | fact_performance | Dùng để giải thích driver |
-| K09 | Chênh lệch dư nợ (VAR_BAL) | `actual_balance_bn - plan_balance_bn` | tính toán | Dương là vượt, âm là thiếu |
-| K10 | Chênh lệch doanh thu (VAR_REV) | `actual_revenue_mn - plan_revenue_mn` | tính toán | Dùng để xếp hạng nguyên nhân |
+| K01 | Planned loan/deposit balance | `plan_balance_bn` | fact_performance | Annual plan split by month |
+| K02 | Actual loan/deposit balance | `actual_balance_bn` | fact_performance | Month-end balance |
+| K03 | Balance achievement rate (BAL_ACH) | `SUM(actual_balance_bn) / SUM(plan_balance_bn)` | fact_performance | Thresholds: ≥ 100% on track, 95% to below 100% warning, below 95% red |
+| K04 | Planned revenue | `plan_revenue_mn` | fact_performance | Estimated net interest income and fees |
+| K05 | Actual revenue | `actual_revenue_mn` | fact_performance | May have missing values, see DQ checks |
+| K06 | Revenue achievement rate (REV_ACH) | `SUM(actual_revenue_mn) / SUM(plan_revenue_mn)` | fact_performance | Same thresholds as K03 |
+| K07 | Planned/actual new customers | `plan_new_customers`, `actual_new_customers` | fact_performance | Unit: customers |
+| K08 | New customer achievement rate (NEW_ACH) | `SUM(actual_new_customers) / SUM(plan_new_customers)` | fact_performance | Used to explain drivers |
+| K09 | Balance variance (VAR_BAL) | `actual_balance_bn - plan_balance_bn` | calculated | Positive = above plan, negative = below plan |
+| K10 | Revenue variance (VAR_REV) | `actual_revenue_mn - plan_revenue_mn` | calculated | Used to rank causes |
 
-## 2. Nhóm chỉ tiêu KPI và incentive
+## 2. KPI and Incentive Metrics
 
-| Mã | Tên chỉ tiêu | Công thức | Nguồn | Ghi chú |
+| Code | Metric | Formula | Source | Notes |
 |---|---|---|---|---|
-| K11 | Điểm KPI chi nhánh | `100 × (0,6 × BAL_ACH + 0,4 × REV_ACH)` | fact_incentive | Trọng số là giả định, có thể điều chỉnh |
-| K12 | Quỹ incentive chi nhánh | `MAX(KPI - 90, 0) × 1,5` (triệu VND) | fact_incentive | Công thức giả định để minh họa cơ chế |
-| K13 | Tỷ lệ đạt KPI | Số tháng có KPI ≥ 100 / tổng số tháng | tính toán | Dùng cho xếp hạng quý |
+| K11 | Branch KPI score | `100 × (0.6 × BAL_ACH + 0.4 × REV_ACH)` | fact_incentive | Weights are an assumption and can be adjusted |
+| K12 | Branch incentive pool | `MAX(KPI - 90, 0) × 1.5` (million VND) | fact_incentive | Example formula to illustrate the mechanism |
+| K13 | KPI hit rate | Months with KPI ≥ 100 / total months | calculated | Used for quarterly ranking |
 
-Lưu ý khi trình bày: K11 và K12 là cơ chế minh họa, không phải cơ chế của bất kỳ tổ chức nào. Khi trình bày, nên nói rõ đây là đề xuất thiết kế và có thể điều chỉnh theo khẩu vị rủi ro và chiến lược kinh doanh.
+Presentation note: K11 and K12 illustrate a mechanism; they are not the scheme of any real organization. When presenting, say clearly that they are a design proposal and can be adjusted to the risk appetite and business strategy.
 
-## 3. Nhóm chỉ tiêu tuân thủ chính sách tài chính kinh doanh
+## 3. Business Finance Policy Compliance Metrics
 
-| Mã | Tên chỉ tiêu | Công thức | Nguồn | Ghi chú |
+| Code | Metric | Formula | Source | Notes |
 |---|---|---|---|---|
-| K14 | Tỷ lệ cho vay không TSBĐ | `unsecured_loan_ratio` | fact_policy_check | Giả định hạn mức tối đa 30% |
-| K15 | Vi phạm hạn mức không TSBĐ | `unsecured_loan_ratio > unsecured_loan_limit` | tính toán | Cờ 1/0 theo tháng và chi nhánh |
-| K16 | Tỷ lệ hoa hồng trên doanh thu mới | `commission_ratio` | fact_policy_check | Giả định trần 3,5% |
-| K17 | Vi phạm trần hoa hồng | `commission_ratio > commission_cap` | tính toán | Cờ 1/0 theo tháng và chi nhánh |
+| K14 | Unsecured lending ratio | `unsecured_loan_ratio` | fact_policy_check | Assumed maximum limit of 30% |
+| K15 | Unsecured lending limit breach | `unsecured_loan_ratio > unsecured_loan_limit` | calculated | 1/0 flag by month and branch |
+| K16 | Commission-to-new-revenue ratio | `commission_ratio` | fact_policy_check | Assumed cap of 3.5% |
+| K17 | Commission cap breach | `commission_ratio > commission_cap` | calculated | 1/0 flag by month and branch |
 
-## 4. Nhóm chỉ tiêu chất lượng dữ liệu
+## 4. Data Quality Checks
 
-| Mã | Kiểm tra | Điều kiện lỗi |
+| Code | Check | Error condition |
 |---|---|---|
-| DQ01 | Thiếu giá trị thực tế | `actual_revenue_mn` rỗng |
-| DQ02 | Trùng khóa | Trùng `(month, branch_id, segment_id, product_id)` |
-| DQ03 | Đối chiếu tổng hợp | `balance_achievement` hoặc `revenue_achievement` theo chi nhánh-tháng trong fact_incentive lệch quá 0,0005 so với tỷ lệ tính lại từ fact_performance |
-| DQ04 | Khóa tham chiếu | `branch_id`, `segment_id`, `product_id` không có trong bảng dim |
+| DQ01 | Missing actual value | `actual_revenue_mn` is empty |
+| DQ02 | Duplicate key | Duplicate `(month, branch_id, segment_id, product_id)` |
+| DQ03 | Summary reconciliation | `balance_achievement` or `revenue_achievement` by branch-month in fact_incentive differs by more than 0.0005 from the rate recomputed from fact_performance |
+| DQ04 | Reference key | `branch_id`, `segment_id`, or `product_id` not found in the dimension table |
 
-Chi tiết truy vấn nằm ở `03_sql/north/`: DQ02 ở Bài 1, DQ01 ở Bài 2, DQ04 ở Bài 3, DQ03 ở Bài 14.
+Queries are in `03_sql/north/`: DQ02 in `01_dq_duplicates.sql`, DQ01 in `02_dq_nulls.sql`, DQ04 in `03_dq_orphans.sql`, DQ03 in `14_dq_reconciliation.sql`.
 
-## 5. Chiều phân tích
+## 5. Analysis Dimensions
 
-Thời gian: tháng, quý, năm. Địa lý: chi nhánh. Khách hàng: cá nhân, SME, doanh nghiệp. Sản phẩm: theo `product_group` (Huy động, Tín dụng, Thẻ và thanh toán).
+Time: month, quarter, year. Geography: branch. Customer: retail, SME, corporate. Product: by `product_group` (Deposits, Lending, Cards and payments).
